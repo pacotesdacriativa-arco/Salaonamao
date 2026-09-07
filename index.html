@@ -12,201 +12,114 @@
     padding:0;
 }
 
-:root{
-    --gold:#c9a24b;
-    --gold2:#e4c979;
-    --cream:#fffdf8;
-    --text:#403b35;
-    --muted:#958d81;
-    --line:#eee7d8;
-    --green:#72a87b;
-}
-
 body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#fffdf9,#f9f6ef);
-    color:var(--text);
-    min-height:100vh;
-    padding-bottom:85px;
+    background:#faf9f6;
+    color:#3d3028;
+    padding-bottom:90px;
 }
-
-button,input{
-    font:inherit;
-}
-
-button{
-    cursor:pointer;
-}
-
-.app{
-    max-width:600px;
-    margin:auto;
-}
-
-/* HEADER */
 
 header{
-    padding:28px 20px 18px;
-    background:rgba(255,255,255,.85);
-    backdrop-filter:blur(15px);
-    border-bottom:1px solid var(--line);
-    position:sticky;
-    top:0;
-    z-index:20;
-}
-
-.header-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
+    background:linear-gradient(135deg,#fff,#f8f0df);
+    padding:28px 20px 22px;
+    border-bottom:1px solid #ead9b7;
 }
 
 .logo{
-    font-family:Georgia,serif;
-    font-size:27px;
-    color:#7f6428;
-}
-
-.logo span{
-    color:var(--gold);
+    font-size:28px;
+    font-weight:800;
+    color:#9b742e;
 }
 
 .subtitle{
-    color:var(--muted);
-    font-size:13px;
-    margin-top:3px;
-}
-
-.today-btn{
-    border:1px solid var(--gold2);
-    background:#fffaf0;
-    color:#8b6d2d;
-    border-radius:20px;
-    padding:8px 12px;
-    font-size:12px;
-}
-
-/* CONTENT */
-
-main{
-    padding:20px;
-}
-
-.section{
-    display:none;
-}
-
-.section.active{
-    display:block;
-}
-
-/* TODAY */
-
-.greeting{
-    margin-bottom:18px;
-}
-
-.greeting h1{
-    font-family:Georgia,serif;
-    font-size:28px;
-    font-weight:500;
-}
-
-.date-big{
-    color:var(--gold);
-    font-size:14px;
     margin-top:5px;
-    text-transform:capitalize;
+    color:#8b7a68;
+    font-size:14px;
 }
 
-.progress-card{
-    background:linear-gradient(135deg,#fffdf8,#fff9ed);
-    border:1px solid #ead9ae;
-    border-radius:24px;
-    padding:19px;
-    margin-bottom:20px;
-    box-shadow:0 8px 25px rgba(160,125,50,.08);
+.container{
+    max-width:650px;
+    margin:auto;
+    padding:18px;
 }
 
-.progress-line{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+.card{
+    background:white;
+    border:1px solid #eadfc9;
+    border-radius:22px;
+    padding:18px;
+    margin-bottom:16px;
+    box-shadow:0 8px 25px rgba(110,80,30,.07);
+}
+
+h2{
+    font-size:21px;
+    margin-bottom:14px;
+}
+
+h3{
+    font-size:16px;
     margin-bottom:10px;
+    color:#9b742e;
 }
 
-.progress-line strong{
-    color:#7e6227;
+.date-title{
+    font-size:24px;
+    font-weight:800;
+}
+
+.date-sub{
+    color:#8b7a68;
+    margin-top:4px;
+}
+
+.progress{
+    margin-top:15px;
 }
 
 .progress-bar{
     width:100%;
-    height:9px;
-    background:#eee7d8;
+    height:10px;
+    background:#eee6d7;
     border-radius:20px;
     overflow:hidden;
 }
 
 .progress-fill{
     height:100%;
-    width:0;
-    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    width:0%;
+    background:linear-gradient(90deg,#c49a4a,#e5c77d);
     border-radius:20px;
     transition:.3s;
 }
 
-.progress-message{
-    font-size:12px;
-    color:var(--muted);
-    margin-top:10px;
+.progress-text{
+    font-size:13px;
+    margin-top:7px;
+    color:#806e5b;
 }
 
-/* TASKS */
-
-.day-title{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:22px 0 12px;
-}
-
-.day-title h2{
-    font-size:17px;
-}
-
-.task-card{
-    background:white;
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:14px;
-    margin-bottom:9px;
+.task{
     display:flex;
     align-items:center;
     gap:12px;
-    box-shadow:0 4px 15px rgba(80,60,30,.04);
+    padding:13px 4px;
+    border-bottom:1px solid #f0ebe2;
 }
 
-.check{
-    width:25px;
-    height:25px;
-    border:1.5px solid #d9c99d;
-    border-radius:50%;
-    flex-shrink:0;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    color:white;
-    background:white;
+.task:last-child{
+    border-bottom:none;
 }
 
-.task-card.done .check{
-    background:var(--gold);
-    border-color:var(--gold);
+.task input{
+    width:21px;
+    height:21px;
+    accent-color:#b58a3c;
 }
 
-.task-card.done .check::after{
-    content:"✓";
-    font-size:15px;
+.task.done span{
+    text-decoration:line-through;
+    opacity:.45;
 }
 
 .task-info{
@@ -214,54 +127,46 @@ main{
 }
 
 .task-name{
-    font-size:14px;
+    font-size:15px;
     font-weight:600;
 }
 
-.task-frequency{
-    color:var(--muted);
+.task-category{
     font-size:11px;
-    margin-top:3px;
+    color:#a08e78;
+    margin-top:2px;
 }
 
-.task-card.done .task-name{
-    text-decoration:line-through;
-    opacity:.55;
+.empty{
+    text-align:center;
+    color:#9b8b78;
+    padding:20px 5px;
 }
-
-/* CALENDAR */
 
 .calendar-header{
     display:flex;
-    justify-content:space-between;
     align-items:center;
-    margin-bottom:18px;
+    justify-content:space-between;
+    margin-bottom:15px;
 }
 
-.calendar-header h1{
-    font-family:Georgia,serif;
-    font-weight:500;
-    text-transform:capitalize;
-}
-
-.arrow{
+.calendar-header button{
+    border:none;
+    background:#f5eddd;
+    color:#9b742e;
     width:38px;
     height:38px;
     border-radius:50%;
-    border:1px solid var(--line);
-    background:white;
-    color:#8c6e31;
+    font-size:20px;
 }
 
+.month-name{
+    font-size:19px;
+    font-weight:800;
+}
+
+.weekdays,
 .calendar{
-    background:white;
-    border:1px solid var(--line);
-    border-radius:24px;
-    padding:14px;
-    box-shadow:0 8px 25px rgba(80,60,30,.05);
-}
-
-.weekdays,.days{
     display:grid;
     grid-template-columns:repeat(7,1fr);
     gap:5px;
@@ -269,382 +174,223 @@ main{
 
 .weekdays div{
     text-align:center;
-    color:var(--muted);
-    font-size:10px;
-    padding:6px 0;
+    font-size:11px;
+    color:#a18f79;
+    font-weight:700;
+    padding-bottom:5px;
 }
 
 .day{
-    min-height:53px;
-    border-radius:14px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    font-size:13px;
-    position:relative;
-    border:1px solid transparent;
-}
-
-.day:not(.empty){
+    min-height:55px;
+    border:1px solid #eee7db;
+    border-radius:12px;
+    background:#fff;
+    padding:7px 4px;
+    text-align:center;
     cursor:pointer;
+    position:relative;
 }
 
-.day.selected{
-    background:#fff7df;
-    border-color:#dfc476;
-    color:#85672b;
-    font-weight:bold;
+.day-number{
+    font-weight:700;
+    font-size:13px;
 }
 
 .day.today{
-    box-shadow:inset 0 0 0 1.5px var(--gold);
+    border:2px solid #c39a4c;
 }
 
-.day-dot{
-    width:5px;
-    height:5px;
-    background:var(--gold);
+.day.selected{
+    background:#f9f0df;
+}
+
+.day.has-task::after{
+    content:"";
+    position:absolute;
+    bottom:5px;
+    left:50%;
+    transform:translateX(-50%);
+    width:6px;
+    height:6px;
     border-radius:50%;
-    margin-top:5px;
+    background:#c39a4c;
 }
 
-.day.complete .day-dot{
-    background:var(--green);
+.day.completed::after{
+    background:#7ca477;
 }
 
-/* WEEK */
-
-.week-card{
-    background:white;
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:15px;
-    margin-bottom:10px;
-}
-
-.week-date{
-    color:#80642c;
-    font-weight:700;
-    margin-bottom:8px;
-}
-
-.week-progress{
-    font-size:12px;
-    color:var(--muted);
-}
-
-/* ROUTINE */
-
-.category{
-    margin-bottom:22px;
-}
-
-.category-title{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    font-family:Georgia,serif;
-    font-size:19px;
-    margin-bottom:10px;
-    color:#745923;
-}
-
-.routine-item{
-    background:white;
-    border:1px solid var(--line);
-    padding:13px;
-    border-radius:16px;
-    margin-bottom:7px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.routine-item small{
-    color:var(--muted);
-}
-
-.delete{
-    border:none;
-    background:none;
-    color:#c8a98a;
-    font-size:17px;
-}
-
-/* GOALS */
-
-.goal-card{
-    background:white;
-    border:1px solid var(--line);
-    border-radius:18px;
-    padding:15px;
-    margin-bottom:10px;
-}
-
-.goal-top{
-    display:flex;
-    justify-content:space-between;
-}
-
-.goal-name{
-    font-weight:600;
-}
-
-.goal-progress{
-    margin-top:12px;
-}
-
-.goal-bar{
-    height:7px;
-    background:#eee7d8;
-    border-radius:10px;
-    overflow:hidden;
-}
-
-.goal-fill{
-    height:100%;
-    background:linear-gradient(90deg,var(--gold),var(--gold2));
-}
-
-.add-btn{
+button.primary{
     width:100%;
+    border:none;
     padding:14px;
-    border-radius:17px;
-    border:1px dashed #d8bd77;
-    background:#fffaf0;
-    color:#86672b;
-    margin-top:5px;
-}
-
-/* HISTORY */
-
-.history-card{
-    background:white;
-    border:1px solid var(--line);
-    border-radius:20px;
-    padding:16px;
-    margin-bottom:12px;
-}
-
-.history-date{
-    font-family:Georgia,serif;
-    font-size:18px;
-    color:#765b25;
-}
-
-.history-stats{
-    display:flex;
-    justify-content:space-between;
-    margin-top:10px;
-    color:var(--muted);
-    font-size:12px;
-}
-
-.history-bar{
-    height:7px;
-    background:#eee7d8;
-    border-radius:10px;
-    margin-top:10px;
-    overflow:hidden;
-}
-
-.history-fill{
-    height:100%;
-    background:var(--gold);
-}
-
-/* MODAL */
-
-.modal{
-    position:fixed;
-    inset:0;
-    background:rgba(50,40,25,.35);
-    backdrop-filter:blur(5px);
-    display:none;
-    align-items:flex-end;
-    justify-content:center;
-    z-index:100;
-}
-
-.modal.show{
-    display:flex;
-}
-
-.modal-box{
-    width:100%;
-    max-width:600px;
-    background:#fffdf8;
-    border-radius:28px 28px 0 0;
-    padding:25px 20px 30px;
-    animation:up .25s ease;
-}
-
-@keyframes up{
-    from{transform:translateY(100%);}
-    to{transform:translateY(0);}
-}
-
-.modal-box h2{
-    font-family:Georgia,serif;
-    margin-bottom:15px;
-    color:#765a24;
-}
-
-.modal-box input,
-.modal-box select{
-    width:100%;
-    padding:13px;
-    border:1px solid var(--line);
-    border-radius:14px;
-    background:white;
-    margin-bottom:10px;
-    outline:none;
-}
-
-.save-btn{
-    width:100%;
-    border:none;
-    background:linear-gradient(135deg,#c29a43,#e1c16d);
+    border-radius:15px;
+    background:linear-gradient(135deg,#b88b3c,#d9b96f);
     color:white;
-    padding:14px;
-    border-radius:16px;
-    font-weight:bold;
+    font-weight:800;
+    font-size:15px;
+    margin-top:10px;
 }
 
-.close-btn{
+input.text-input{
     width:100%;
-    border:none;
-    background:#f4efe4;
-    color:#806c4b;
     padding:13px;
-    border-radius:16px;
-    margin-top:8px;
+    border:1px solid #dfd2bc;
+    border-radius:13px;
+    outline:none;
+    font-size:14px;
 }
 
-/* NAV */
+.goal{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:12px 0;
+    border-bottom:1px solid #f0ebe2;
+}
 
-.nav{
+.goal input{
+    accent-color:#b58a3c;
+}
+
+.goal button{
+    margin-left:auto;
+    border:none;
+    background:#f7e9e5;
+    color:#a75c4d;
+    width:30px;
+    height:30px;
+    border-radius:9px;
+}
+
+.bottom-nav{
     position:fixed;
     bottom:0;
     left:0;
     right:0;
-    height:74px;
-    background:rgba(255,255,255,.94);
+    background:rgba(255,255,255,.96);
     backdrop-filter:blur(15px);
-    border-top:1px solid var(--line);
+    border-top:1px solid #eadfc9;
     display:flex;
-    justify-content:center;
-    z-index:50;
+    justify-content:space-around;
+    padding:10px 4px 12px;
+    z-index:20;
 }
 
-.nav-inner{
-    width:100%;
-    max-width:600px;
-    display:grid;
-    grid-template-columns:repeat(5,1fr);
-}
-
-.nav button{
+.nav-btn{
     border:none;
     background:none;
-    color:#a49a88;
+    color:#9b8b78;
     font-size:10px;
+    font-weight:700;
     display:flex;
     flex-direction:column;
-    justify-content:center;
     align-items:center;
     gap:4px;
 }
 
-.nav button span{
-    font-size:20px;
+.nav-btn strong{
+    font-size:21px;
+    font-weight:400;
 }
 
-.nav button.active{
-    color:#9a772f;
-    font-weight:bold;
+.nav-btn.active{
+    color:#a77c32;
 }
 
-/* RESPONSIVE */
+.hidden{
+    display:none;
+}
 
-@media(min-width:601px){
-    body{
-        padding-bottom:20px;
-    }
+.week-day{
+    border-left:4px solid #c39a4c;
+    padding:12px;
+    margin-bottom:10px;
+    background:#fff;
+    border-radius:14px;
+}
 
-    .nav{
-        position:sticky;
-        bottom:0;
-        margin-top:30px;
-    }
+.week-day-title{
+    font-weight:800;
+    margin-bottom:8px;
+}
 
-    .nav-inner{
-        border:1px solid var(--line);
-        border-radius:20px;
-        overflow:hidden;
-    }
+.small-task{
+    font-size:13px;
+    padding:5px 0;
+    color:#6e5e4e;
+}
+
+.tag{
+    display:inline-block;
+    padding:5px 9px;
+    background:#f8f0df;
+    color:#9b742e;
+    border-radius:20px;
+    font-size:11px;
+    margin:3px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="app">
-
 <header>
-    <div class="header-top">
-        <div>
-            <div class="logo">Salão<span>NaMão</span></div>
-            <div class="subtitle">meu planner de autocuidado ✨</div>
-        </div>
-
-        <button class="today-btn" onclick="goToday()">Hoje</button>
-    </div>
+    <div class="logo">SalãoNaMão ✨</div>
+    <div class="subtitle">Minha rotina de beleza, organizada por dia.</div>
 </header>
 
-<main>
+<div class="container">
 
 <!-- HOJE -->
+<section id="pageHoje">
 
-<section id="todaySection" class="section active">
+    <div class="card">
+        <div class="date-title" id="todayTitle"></div>
+        <div class="date-sub" id="todaySubtitle"></div>
 
-    <div class="greeting">
-        <h1>Meu dia ✨</h1>
-        <div class="date-big" id="todayDate"></div>
-    </div>
-
-    <div class="progress-card">
-        <div class="progress-line">
-            <strong>Progresso de hoje</strong>
-            <strong id="progressText">0%</strong>
-        </div>
-
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-
-        <div class="progress-message" id="progressMessage">
-            Vamos começar? 💛
+        <div class="progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText"></div>
         </div>
     </div>
 
-    <div id="todayTasks"></div>
+    <div class="card">
+        <h2>Checklist de hoje ✨</h2>
+        <div id="todayTasks"></div>
+    </div>
+
+    <div class="card">
+        <h2>Metas de beleza 🎯</h2>
+
+        <div id="goals"></div>
+
+        <input
+            class="text-input"
+            id="goalInput"
+            placeholder="Ex: deixar o cabelo crescer"
+        >
+
+        <button class="primary" onclick="addGoal()">
+            + Adicionar meta
+        </button>
+    </div>
 
 </section>
 
 
 <!-- CALENDÁRIO -->
+<section id="pageCalendario" class="hidden">
 
-<section id="calendarSection" class="section">
+    <div class="card">
 
-    <div class="calendar-header">
-        <button class="arrow" onclick="changeMonth(-1)">‹</button>
-        <h1 id="monthTitle"></h1>
-        <button class="arrow" onclick="changeMonth(1)">›</button>
-    </div>
-
-    <div class="calendar">
+        <div class="calendar-header">
+            <button onclick="changeMonth(-1)">‹</button>
+            <div class="month-name" id="monthName"></div>
+            <button onclick="changeMonth(1)">›</button>
+        </div>
 
         <div class="weekdays">
             <div>DOM</div>
@@ -656,518 +402,595 @@ main{
             <div>SÁB</div>
         </div>
 
-        <div class="days" id="calendarDays"></div>
+        <div class="calendar" id="calendar"></div>
 
     </div>
 
-    <div id="selectedDayTasks"></div>
+    <div class="card">
+        <h2 id="selectedDateTitle">Selecione um dia</h2>
+        <div id="selectedTasks"></div>
+    </div>
 
 </section>
 
 
 <!-- ROTINA -->
+<section id="pageRotina" class="hidden">
 
-<section id="routineSection" class="section">
+    <div class="card">
+        <h2>Minha rotina ✨</h2>
 
-    <div class="greeting">
-        <h1>Minha rotina 💛</h1>
-        <div class="date-big">cuidados programados</div>
+        <div class="tag">Segunda a sexta = cuidados</div>
+        <div class="tag">Sábado = básico</div>
+        <div class="tag">Domingo = básico</div>
     </div>
 
-    <div id="routineContent"></div>
+    <div class="card">
 
-    <button class="add-btn" onclick="openRoutineModal()">
-        ＋ Adicionar cuidado personalizado
-    </button>
+        <h3>💇🏻‍♀️ Cabelo</h3>
 
-    <div style="height:20px"></div>
+        <div class="small-task">Segunda — Hidratação</div>
+        <div class="small-task">Quarta — Nutrição</div>
+        <div class="small-task">Sexta — Reconstrução</div>
+        <div class="small-task">Umectação — a cada 15 dias</div>
+        <div class="small-task">Queratina — a cada 15 dias</div>
+        <div class="small-task">Progressiva — a cada 3 meses</div>
+        <div class="small-task">Cortar pontas — a cada 3 meses</div>
+        <div class="small-task">Óleo no cabelo — 3x ao dia</div>
 
-    <h2 style="font-family:Georgia,serif;color:#765b25;margin-bottom:12px">
-        🎯 Minhas metas
-    </h2>
+    </div>
 
-    <div id="goals"></div>
+    <div class="card">
 
-    <button class="add-btn" onclick="openGoalModal()">
-        ＋ Adicionar meta
-    </button>
+        <h3>💅🏻 Mãos e pés</h3>
+
+        <div class="small-task">Mão — toda sexta</div>
+        <div class="small-task">Pé — sexta sim, sexta não</div>
+        <div class="small-task">Hidratar mãos — diário</div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>✨ Procedimentos</h3>
+
+        <div class="small-task">Sobrancelha + buço — toda sexta</div>
+        <div class="small-task">Cílios — 1x por mês</div>
+        <div class="small-task">Banho de lua — a cada 15 dias</div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🧴 Corpo</h3>
+
+        <div class="small-task">Hidratar corpo — diário</div>
+        <div class="small-task">Óleo corporal — diário</div>
+        <div class="small-task">Perfume — diário</div>
+        <div class="small-task">Esfoliação corporal — programação alternada</div>
+        <div class="small-task">Argila — programação alternada</div>
+        <div class="small-task">Dolomita — programação alternada</div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🧼 Rosto</h3>
+
+        <div class="small-task">Água micelar — diário</div>
+        <div class="small-task">Lavar rosto — diário</div>
+        <div class="small-task">Hidratar rosto — diário</div>
+        <div class="small-task">Protetor labial — diário</div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>🦷 Higiene</h3>
+
+        <div class="small-task">Escovar dentes — manhã</div>
+        <div class="small-task">Escovar dentes — tarde</div>
+        <div class="small-task">Escovar dentes — noite</div>
+        <div class="small-task">Fio dental — 1x ao dia</div>
+        <div class="small-task">Limpar ouvidos — programação alternada</div>
+
+    </div>
 
 </section>
 
 
 <!-- HISTÓRICO -->
+<section id="pageHistorico" class="hidden">
 
-<section id="historySection" class="section">
-
-    <div class="greeting">
-        <h1>Meu histórico 📖</h1>
-        <div class="date-big">tudo que você já realizou</div>
+    <div class="card">
+        <h2>Histórico 📜</h2>
+        <div id="history"></div>
     </div>
-
-    <div id="history"></div>
 
 </section>
 
 
 <!-- SEMANA -->
+<section id="pageSemana" class="hidden">
 
-<section id="weekSection" class="section">
-
-    <div class="greeting">
-        <h1>Minha semana 🌷</h1>
-        <div class="date-big">visão dos próximos dias</div>
+    <div class="card">
+        <h2>Minha semana 🗓️</h2>
+        <div id="weekView"></div>
     </div>
-
-    <div id="weekContent"></div>
 
 </section>
 
-</main>
+</div>
 
 
 <!-- MENU -->
+<nav class="bottom-nav">
 
-<nav class="nav">
-    <div class="nav-inner">
+    <button class="nav-btn active" onclick="showPage('Hoje',this)">
+        <strong>⌂</strong>
+        Hoje
+    </button>
 
-        <button class="active" onclick="showSection('todaySection',this)">
-            <span>🏠</span>
-            Hoje
-        </button>
+    <button class="nav-btn" onclick="showPage('Calendario',this)">
+        <strong>▦</strong>
+        Calendário
+    </button>
 
-        <button onclick="showSection('calendarSection',this)">
-            <span>📅</span>
-            Calendário
-        </button>
+    <button class="nav-btn" onclick="showPage('Rotina',this)">
+        <strong>✦</strong>
+        Rotina
+    </button>
 
-        <button onclick="showSection('routineSection',this)">
-            <span>✨</span>
-            Rotina
-        </button>
+    <button class="nav-btn" onclick="showPage('Semana',this)">
+        <strong>☰</strong>
+        Semana
+    </button>
 
-        <button onclick="showSection('historySection',this)">
-            <span>📖</span>
-            Histórico
-        </button>
+    <button class="nav-btn" onclick="showPage('Historico',this)">
+        <strong>◷</strong>
+        Histórico
+    </button>
 
-        <button onclick="showSection('weekSection',this)">
-            <span>🗓️</span>
-            Semana
-        </button>
-
-    </div>
 </nav>
 
 
-<!-- MODAL ROTINA -->
-
-<div class="modal" id="routineModal">
-    <div class="modal-box">
-
-        <h2>Adicionar cuidado ✨</h2>
-
-        <input id="routineName" placeholder="Ex: Hidratar mãos">
-
-        <select id="routineFrequency">
-            <option value="daily">Todos os dias</option>
-            <option value="2days">A cada 2 dias</option>
-            <option value="weekly">Toda semana</option>
-            <option value="15days">A cada 15 dias</option>
-            <option value="30days">A cada 30 dias</option>
-        </select>
-
-        <button class="save-btn" onclick="saveRoutine()">
-            Salvar cuidado
-        </button>
-
-        <button class="close-btn" onclick="closeModals()">
-            Cancelar
-        </button>
-
-    </div>
-</div>
-
-
-<!-- MODAL META -->
-
-<div class="modal" id="goalModal">
-    <div class="modal-box">
-
-        <h2>Nova meta 🎯</h2>
-
-        <input id="goalName" placeholder="Ex: Cuidar melhor do meu cabelo">
-
-        <button class="save-btn" onclick="saveGoal()">
-            Adicionar meta
-        </button>
-
-        <button class="close-btn" onclick="closeModals()">
-            Cancelar
-        </button>
-
-    </div>
-</div>
-
-</div>
-
-
 <script>
+
+const monthNames = [
+    "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+    "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"
+];
+
+const weekNames = [
+    "Domingo","Segunda-feira","Terça-feira","Quarta-feira",
+    "Quinta-feira","Sexta-feira","Sábado"
+];
+
+let today = new Date();
+let calendarDate = new Date(today);
+let selectedDate = formatDate(today);
+
+let data = JSON.parse(localStorage.getItem("SalaoNaMaoData")) || {
+    completed:{},
+    goals:[]
+};
+
 
 /* =========================
    DATA
 ========================= */
 
-const today = new Date();
-
-let selectedDate = formatDate(today);
-
-let calendarDate = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    1
-);
-
-
-/* =========================
-   ROTINAS PRINCIPAIS
-========================= */
-
-const defaultRoutines = [
-
-{
-    id:"face-water",
-    name:"Água micelar",
-    category:"Rosto",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"face-soap",
-    name:"Lavar o rosto com sabonete",
-    category:"Rosto",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"face-moist",
-    name:"Hidratar o rosto",
-    category:"Rosto",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"body-cream",
-    name:"Creme corporal",
-    category:"Corpo",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"body-oil",
-    name:"Óleo corporal",
-    category:"Corpo",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"perfume",
-    name:"Perfume",
-    category:"Corpo",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"body-scrub",
-    name:"Esfoliação corporal",
-    category:"Corpo",
-    frequency:"2days",
-    start:formatDate(today)
-},
-
-{
-    id:"dolomita",
-    name:"Dolomita",
-    category:"Cuidados especiais",
-    frequency:"2days",
-    start:formatDate(today)
-},
-
-{
-    id:"clay",
-    name:"Argila para rosto e corpo",
-    category:"Cuidados especiais",
-    frequency:"2days",
-    start:formatDate(today)
-},
-
-{
-    id:"ears",
-    name:"Limpar as orelhas",
-    category:"Cuidados especiais",
-    frequency:"2days",
-    start:formatDate(today)
-},
-
-{
-    id:"hands",
-    name:"Hidratar as mãos",
-    category:"Mãos e pés",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"hand-nails",
-    name:"Cuidar das unhas das mãos",
-    category:"Mãos e pés",
-    frequency:"weekly",
-    start:formatDate(today)
-},
-
-{
-    id:"foot-nails",
-    name:"Cuidar das unhas dos pés",
-    category:"Mãos e pés",
-    frequency:"15days",
-    start:formatDate(today)
-},
-
-{
-    id:"eyebrow",
-    name:"Sobrancelha e buço",
-    category:"Procedimentos",
-    frequency:"weekly",
-    start:formatDate(today)
-},
-
-{
-    id:"lashes",
-    name:"Cílios tufinho",
-    category:"Procedimentos",
-    frequency:"weekly",
-    start:formatDate(today)
-},
-
-{
-    id:"moon",
-    name:"Banho de lua",
-    category:"Procedimentos",
-    frequency:"15days",
-    start:formatDate(today)
-},
-
-{
-    id:"hair-oil",
-    name:"Óleo no cabelo",
-    category:"Cabelo",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"keratin",
-    name:"Queratinização",
-    category:"Cabelo",
-    frequency:"15days",
-    start:formatDate(today)
-},
-
-{
-    id:"oiling",
-    name:"Umectação",
-    category:"Cabelo",
-    frequency:"15days",
-    start:formatDate(today)
-},
-
-{
-    id:"progressive",
-    name:"Progressiva",
-    category:"Cabelo",
-    frequency:"90days",
-    start:formatDate(today)
-},
-
-{
-    id:"haircut",
-    name:"Corte das pontas",
-    category:"Cabelo",
-    frequency:"90days",
-    start:formatDate(today)
-},
-
-{
-    id:"brush1",
-    name:"Escovar os dentes — manhã",
-    category:"Higiene",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"brush2",
-    name:"Escovar os dentes — tarde",
-    category:"Higiene",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"brush3",
-    name:"Escovar os dentes — noite",
-    category:"Higiene",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"floss",
-    name:"Fio dental",
-    category:"Higiene",
-    frequency:"daily",
-    start:formatDate(today)
-},
-
-{
-    id:"lip",
-    name:"Lip balm",
-    category:"Lábios",
-    frequency:"daily",
-    start:formatDate(today)
-}
-
-];
-
-
-/* =========================
-   CRONOGRAMA CAPILAR
-========================= */
-
-const hairSchedule = {
-    1:"Hidratação",
-    3:"Nutrição",
-    5:"Reconstrução"
-};
-
-
-/* =========================
-   LOCAL STORAGE
-========================= */
-
-let routines =
-    JSON.parse(localStorage.getItem("salaonamao_routines"))
-    || defaultRoutines;
-
-let completed =
-    JSON.parse(localStorage.getItem("salaonamao_completed"))
-    || {};
-
-let goals =
-    JSON.parse(localStorage.getItem("salaonamao_goals"))
-    || [];
-
-let customRoutines =
-    JSON.parse(localStorage.getItem("salaonamao_custom"))
-    || [];
-
-
-/* =========================
-   UTILIDADES
-========================= */
-
 function formatDate(date){
 
     const y = date.getFullYear();
-
     const m = String(date.getMonth()+1).padStart(2,"0");
-
     const d = String(date.getDate()).padStart(2,"0");
 
     return `${y}-${m}-${d}`;
 }
 
 
-function parseDate(str){
+function dateFromString(str){
 
-    const parts = str.split("-");
+    return new Date(str + "T12:00:00");
 
-    return new Date(
-        Number(parts[0]),
-        Number(parts[1])-1,
-        Number(parts[2])
-    );
 }
 
 
-function daysBetween(a,b){
+function save(){
 
-    const oneDay = 1000*60*60*24;
-
-    return Math.floor(
-        (parseDate(b)-parseDate(a))/oneDay
+    localStorage.setItem(
+        "SalaoNaMaoData",
+        JSON.stringify(data)
     );
-}
 
-
-function frequencyLabel(freq){
-
-    const labels = {
-        daily:"Todos os dias",
-        "2days":"A cada 2 dias",
-        weekly:"1x por semana",
-        "15days":"A cada 15 dias",
-        "30days":"A cada 30 dias",
-        "90days":"A cada 3 meses"
-    };
-
-    return labels[freq] || "";
 }
 
 
 /* =========================
-   VERIFICA SE A TAREFA CAI NO DIA
+   ROTINAS
 ========================= */
 
-function happensOn(routine,dateStr){
+const routines = [
 
-    const date = parseDate(dateStr);
-    const start = parseDate(routine.start);
+    {
+        id:"micelar",
+        name:"Água micelar",
+        category:"Rosto",
+        type:"daily"
+    },
 
-    const diff = daysBetween(
-        routine.start,
-        dateStr
+    {
+        id:"facewash",
+        name:"Lavar o rosto",
+        category:"Rosto",
+        type:"daily"
+    },
+
+    {
+        id:"facecream",
+        name:"Hidratar o rosto",
+        category:"Rosto",
+        type:"daily"
+    },
+
+    {
+        id:"lip",
+        name:"Protetor labial",
+        category:"Rosto",
+        type:"daily"
+    },
+
+    {
+        id:"bodycream",
+        name:"Hidratar o corpo",
+        category:"Corpo",
+        type:"daily"
+    },
+
+    {
+        id:"bodyoil",
+        name:"Óleo corporal",
+        category:"Corpo",
+        type:"daily"
+    },
+
+    {
+        id:"perfume",
+        name:"Perfume",
+        category:"Corpo",
+        type:"daily"
+    },
+
+    {
+        id:"hairoilmorning",
+        name:"Óleo no cabelo — manhã",
+        category:"Cabelo",
+        type:"daily"
+    },
+
+    {
+        id:"hairoilafternoon",
+        name:"Óleo no cabelo — tarde",
+        category:"Cabelo",
+        type:"daily"
+    },
+
+    {
+        id:"hairoilnight",
+        name:"Óleo no cabelo — noite",
+        category:"Cabelo",
+        type:"daily"
+    },
+
+    {
+        id:"teethmorning",
+        name:"Escovar os dentes — manhã",
+        category:"Higiene",
+        type:"daily"
+    },
+
+    {
+        id:"teethafternoon",
+        name:"Escovar os dentes — tarde",
+        category:"Higiene",
+        type:"daily"
+    },
+
+    {
+        id:"teethnight",
+        name:"Escovar os dentes — noite",
+        category:"Higiene",
+        type:"daily"
+    },
+
+    {
+        id:"floss",
+        name:"Fio dental",
+        category:"Higiene",
+        type:"daily"
+    },
+
+    {
+        id:"handcream",
+        name:"Hidratar as mãos",
+        category:"Mãos e pés",
+        type:"daily"
+    },
+
+    {
+        id:"hairhydration",
+        name:"Hidratação",
+        category:"Cronograma capilar",
+        type:"weekday",
+        day:1
+    },
+
+    {
+        id:"hairnutrition",
+        name:"Nutrição",
+        category:"Cronograma capilar",
+        type:"weekday",
+        day:3
+    },
+
+    {
+        id:"hairreconstruction",
+        name:"Reconstrução",
+        category:"Cronograma capilar",
+        type:"weekday",
+        day:5
+    },
+
+    {
+        id:"hands",
+        name:"Fazer mão",
+        category:"Mãos e pés",
+        type:"weekday",
+        day:5
+    },
+
+    {
+        id:"feet",
+        name:"Fazer pé",
+        category:"Mãos e pés",
+        type:"biweeklyFriday"
+    },
+
+    {
+        id:"eyebrow",
+        name:"Sobrancelha e buço",
+        category:"Procedimentos",
+        type:"weekday",
+        day:5
+    },
+
+    {
+        id:"exfoliation",
+        name:"Esfoliação corporal",
+        category:"Corpo",
+        type:"special"
+    },
+
+    {
+        id:"clay",
+        name:"Argila",
+        category:"Cuidados",
+        type:"special"
+    },
+
+    {
+        id:"dolomite",
+        name:"Dolomita",
+        category:"Cuidados",
+        type:"special"
+    },
+
+    {
+        id:"ears",
+        name:"Limpar os ouvidos",
+        category:"Higiene",
+        type:"special"
+    },
+
+    {
+        id:"moonbath",
+        name:"Banho de lua",
+        category:"Procedimentos",
+        type:"biweeklyFriday"
+    },
+
+    {
+        id:"oiling",
+        name:"Umectação",
+        category:"Cabelo",
+        type:"biweeklyFriday"
+    },
+
+    {
+        id:"keratin",
+        name:"Queratina / queratinização",
+        category:"Cabelo",
+        type:"biweeklyFriday"
+    },
+
+    {
+        id:"lashes",
+        name:"Cílios tufinho",
+        category:"Procedimentos",
+        type:"monthly"
+    },
+
+    {
+        id:"progressiva",
+        name:"Progressiva",
+        category:"Cabelo",
+        type:"quarterly"
+    },
+
+    {
+        id:"haircut",
+        name:"Cortar as pontas",
+        category:"Cabelo",
+        type:"quarterly"
+    }
+
+];
+
+
+/* =========================
+   FREQUÊNCIAS
+========================= */
+
+function isWeekend(date){
+
+    const day = date.getDay();
+
+    return day === 0 || day === 6;
+
+}
+
+
+function getBiweeklyFriday(date){
+
+    if(date.getDay() !== 5) return false;
+
+    const first = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate()
     );
 
-    if(diff < 0) return false;
+    const diff =
+        Math.floor(
+            (date - first) /
+            (1000*60*60*24)
+        );
 
-    if(routine.frequency==="daily"){
+    /*
+       Usa a semana como referência.
+       Sextas alternadas.
+    */
+
+    const weeks =
+        Math.floor(Math.abs(diff) / 7);
+
+    return weeks % 2 === 0;
+
+}
+
+
+function getSpecialCare(date){
+
+    /*
+       SOMENTE SEGUNDA A SEXTA.
+       Argila e dolomita nunca aparecem juntas.
+    */
+
+    if(isWeekend(date)) return [];
+
+    const day = date.getDay();
+
+    const special = [];
+
+    /*
+       Esfoliação:
+       terça e quinta
+    */
+
+    if(day === 2 || day === 4){
+        special.push("exfoliation");
+    }
+
+    /*
+       Argila:
+       quarta
+    */
+
+    if(day === 3){
+        special.push("clay");
+    }
+
+    /*
+       Dolomita:
+       segunda e sexta
+    */
+
+    if(day === 1 || day === 5){
+        special.push("dolomite");
+    }
+
+    /*
+       Ouvidos:
+       terça e quinta
+    */
+
+    if(day === 2 || day === 4){
+        special.push("ears");
+    }
+
+    return special;
+
+}
+
+
+function happensOn(routine,date){
+
+    const day = date.getDay();
+
+    /*
+       FIM DE SEMANA:
+       somente tarefas diárias.
+    */
+
+    if(isWeekend(date)){
+        return routine.type === "daily";
+    }
+
+    if(routine.type === "daily"){
         return true;
     }
 
-    if(routine.frequency==="2days"){
-        return diff % 2 === 0;
+    if(routine.type === "weekday"){
+        return day === routine.day;
     }
 
-    if(routine.frequency==="weekly"){
-        return date.getDay() === start.getDay();
+    if(routine.type === "biweeklyFriday"){
+        return getBiweeklyFriday(date);
     }
 
-    if(routine.frequency==="15days"){
-        return diff % 15 === 0;
+    if(routine.type === "monthly"){
+        /*
+           Cílios:
+           por padrão, primeira sexta-feira do mês.
+        */
+
+        if(day !== 5) return false;
+
+        return date.getDate() <= 7;
     }
 
-    if(routine.frequency==="30days"){
-        return diff % 30 === 0;
+    if(routine.type === "quarterly"){
+        /*
+           Mostra na primeira sexta-feira
+           de janeiro, abril, julho e outubro.
+        */
+
+        if(day !== 5) return false;
+
+        const month = date.getMonth();
+
+        return (
+            [0,3,6,9].includes(month) &&
+            date.getDate() <= 7
+        );
     }
 
-    if(routine.frequency==="90days"){
-        return diff % 90 === 0;
+    if(routine.type === "special"){
+
+        return getSpecialCare(date)
+            .includes(routine.id);
+
     }
 
     return false;
@@ -1175,160 +998,138 @@ function happensOn(routine,dateStr){
 
 
 /* =========================
-   TODAS AS ROTINAS
+   TAREFAS
 ========================= */
 
-function allRoutines(){
+function getTasksForDate(date){
 
-    return [...routines,...customRoutines];
-}
-
-
-function getTasksForDate(dateStr){
-
-    let tasks = allRoutines().filter(
-        r => happensOn(r,dateStr)
+    let tasks = routines.filter(
+        routine => happensOn(routine,date)
     );
 
-    const date = parseDate(dateStr);
-
-    /* cronograma capilar */
-
-    if(hairSchedule[date.getDay()]){
-
-        tasks.push({
-            id:"hair-"+dateStr,
-            name:"Cronograma capilar — "+hairSchedule[date.getDay()],
-            category:"Cronograma capilar",
-            frequency:"3x por semana"
-        });
-
-    }
-
     return tasks;
+
 }
 
-
-/* =========================
-   CHECKBOX
-========================= */
 
 function isDone(date,id){
 
-    return completed[date]?.includes(id);
+    const key = formatDate(date);
+
+    return !!(
+        data.completed[key] &&
+        data.completed[key][id]
+    );
+
 }
 
 
 function toggleTask(date,id){
 
-    if(!completed[date]){
-        completed[date]=[];
+    const key = formatDate(date);
+
+    if(!data.completed[key]){
+        data.completed[key] = {};
     }
 
-    if(completed[date].includes(id)){
+    data.completed[key][id] =
+        !data.completed[key][id];
 
-        completed[date] =
-            completed[date].filter(x=>x!==id);
-
-    }else{
-
-        completed[date].push(id);
-
-    }
-
-    localStorage.setItem(
-        "salaonamao_completed",
-        JSON.stringify(completed)
-    );
+    save();
 
     renderAll();
+
 }
 
 
 /* =========================
-   TAREFAS
+   HOJE
 ========================= */
 
-function renderTasks(containerId,dateStr){
+function renderToday(){
+
+    const tasks =
+        getTasksForDate(today);
+
+    document.getElementById("todayTitle")
+        .textContent =
+        today.toLocaleDateString(
+            "pt-BR",
+            {
+                weekday:"long",
+                day:"numeric",
+                month:"long"
+            }
+        );
+
+    document.getElementById("todaySubtitle")
+        .textContent =
+        "Sua rotina de beleza de hoje ✨";
+
+    renderTasks(
+        "todayTasks",
+        today
+    );
+
+    updateProgress(
+        today,
+        tasks
+    );
+
+}
+
+
+/* =========================
+   LISTA DE TAREFAS
+========================= */
+
+function renderTasks(containerId,date){
 
     const container =
         document.getElementById(containerId);
 
-    const tasks = getTasksForDate(dateStr);
+    const tasks =
+        getTasksForDate(date);
 
     if(!tasks.length){
 
-        container.innerHTML = `
-        <div style="text-align:center;padding:35px;color:#999">
-            Nenhum cuidado programado para este dia 🌷
-        </div>`;
+        container.innerHTML =
+            `<div class="empty">
+                Nenhuma tarefa para este dia. 💕
+             </div>`;
 
         return;
     }
 
-    const categories = {};
+    container.innerHTML = tasks.map(task => {
 
-    tasks.forEach(task=>{
+        const done =
+            isDone(date,task.id);
 
-        if(!categories[task.category]){
-            categories[task.category]=[];
-        }
-
-        categories[task.category].push(task);
-
-    });
-
-    container.innerHTML = "";
-
-    Object.keys(categories).forEach(category=>{
-
-        const title = document.createElement("div");
-
-        title.className="day-title";
-
-        title.innerHTML=`
-            <h2>${category}</h2>
-        `;
-
-        container.appendChild(title);
-
-        categories[category].forEach(task=>{
-
-            const done = isDone(dateStr,task.id);
-
-            const card = document.createElement("div");
-
-            card.className =
-                "task-card "+(done?"done":"");
-
-            card.onclick=()=>toggleTask(
-                dateStr,
-                task.id
-            );
-
-            card.innerHTML=`
-
-                <div class="check"></div>
+        return `
+            <label class="task ${done ? "done":""}">
+                <input
+                    type="checkbox"
+                    ${done ? "checked":""}
+                    onchange="toggleTask(
+                        dateFromString('${formatDate(date)}'),
+                        '${task.id}'
+                    )"
+                >
 
                 <div class="task-info">
-
                     <div class="task-name">
                         ${task.name}
                     </div>
 
-                    <div class="task-frequency">
-                        ${frequencyLabel(task.frequency)}
+                    <div class="task-category">
+                        ${task.category}
                     </div>
-
                 </div>
+            </label>
+        `;
 
-            `;
-
-            container.appendChild(card);
-
-        });
-
-    });
+    }).join("");
 
 }
 
@@ -1337,67 +1138,27 @@ function renderTasks(containerId,dateStr){
    PROGRESSO
 ========================= */
 
-function getProgress(dateStr){
-
-    const tasks = getTasksForDate(dateStr);
-
-    if(!tasks.length) return {done:0,total:0,pct:0};
+function updateProgress(date,tasks){
 
     const done =
-        tasks.filter(t=>isDone(dateStr,t.id)).length;
+        tasks.filter(
+            task => isDone(date,task.id)
+        ).length;
 
-    return {
-        done,
-        total:tasks.length,
-        pct:Math.round(done/tasks.length*100)
-    };
+    const total = tasks.length;
 
-}
-
-
-function renderToday(){
-
-    const date = parseDate(selectedDate);
-
-    document.getElementById("todayDate")
-    .textContent =
-        date.toLocaleDateString("pt-BR",{
-            weekday:"long",
-            day:"numeric",
-            month:"long",
-            year:"numeric"
-        });
-
-    const progress =
-        getProgress(selectedDate);
-
-    document.getElementById("progressText")
-    .textContent =
-        progress.pct+"%";
+    const percent =
+        total ?
+        Math.round((done/total)*100)
+        : 0;
 
     document.getElementById("progressFill")
-    .style.width =
-        progress.pct+"%";
+        .style.width =
+        percent + "%";
 
-    let msg="Vamos começar? 💛";
-
-    if(progress.pct===100){
-        msg="Tudo concluído! Você arrasou hoje ✨";
-    }
-    else if(progress.pct>=70){
-        msg="Está quase! Continue assim 💛";
-    }
-    else if(progress.pct>=40){
-        msg="Você já começou. Bora continuar? 🌷";
-    }
-
-    document.getElementById("progressMessage")
-    .textContent=msg;
-
-    renderTasks(
-        "todayTasks",
-        selectedDate
-    );
+    document.getElementById("progressText")
+        .textContent =
+        `${done} de ${total} concluídas — ${percent}%`;
 
 }
 
@@ -1414,142 +1175,91 @@ function renderCalendar(){
     const month =
         calendarDate.getMonth();
 
-    document.getElementById("monthTitle")
-    .textContent =
-        calendarDate.toLocaleDateString(
-            "pt-BR",
-            {
-                month:"long",
-                year:"numeric"
-            }
-        );
+    document.getElementById("monthName")
+        .textContent =
+        `${monthNames[month]} ${year}`;
+
+    const calendar =
+        document.getElementById("calendar");
+
+    calendar.innerHTML = "";
 
     const firstDay =
         new Date(year,month,1).getDay();
 
-    const totalDays =
+    const daysInMonth =
         new Date(year,month+1,0).getDate();
-
-    const container =
-        document.getElementById("calendarDays");
-
-    container.innerHTML="";
 
     for(let i=0;i<firstDay;i++){
 
         const empty =
             document.createElement("div");
 
-        empty.className="day empty";
-
-        container.appendChild(empty);
+        calendar.appendChild(empty);
 
     }
 
-    for(let day=1;day<=totalDays;day++){
+    for(let day=1;day<=daysInMonth;day++){
 
         const date =
             new Date(year,month,day);
 
-        const str =
+        const dateKey =
             formatDate(date);
+
+        const tasks =
+            getTasksForDate(date);
+
+        const completed =
+            tasks.length > 0 &&
+            tasks.every(
+                task => isDone(date,task.id)
+            );
 
         const div =
             document.createElement("div");
 
-        div.className="day";
+        div.className = "day";
 
-        if(str===selectedDate)
-            div.classList.add("selected");
-
-        if(str===formatDate(today))
+        if(dateKey === formatDate(today)){
             div.classList.add("today");
+        }
 
-        const tasks =
-            getTasksForDate(str);
+        if(dateKey === selectedDate){
+            div.classList.add("selected");
+        }
 
-        const progress =
-            getProgress(str);
+        if(tasks.length){
+            div.classList.add("has-task");
+        }
 
-        if(tasks.length && progress.pct===100)
-            div.classList.add("complete");
+        if(completed){
+            div.classList.add("completed");
+        }
 
-        div.innerHTML=`
-            <div>${day}</div>
-            ${
-                tasks.length
-                ? `<div class="day-dot"></div>`
-                : ""
-            }
-        `;
+        div.innerHTML =
+            `<div class="day-number">${day}</div>`;
 
-        div.onclick=()=>{
+        div.onclick = () => {
 
-            selectedDate=str;
+            selectedDate = dateKey;
 
             renderCalendar();
-
-            renderSelectedDay();
+            renderSelectedDate();
 
         };
 
-        container.appendChild(div);
+        calendar.appendChild(div);
 
     }
 
 }
 
 
-function renderSelectedDay(){
-
-    const date =
-        parseDate(selectedDate);
-
-    const container =
-        document.getElementById("selectedDayTasks");
-
-    container.innerHTML=`
-
-        <div class="day-title">
-
-            <h2>
-                ${date.toLocaleDateString(
-                    "pt-BR",
-                    {
-                        weekday:"long",
-                        day:"numeric",
-                        month:"long"
-                    }
-                )}
-            </h2>
-
-        </div>
-
-    `;
-
-    const box =
-        document.createElement("div");
-
-    box.id="calendarTaskList";
-
-    container.appendChild(box);
-
-    renderTasks(
-        "calendarTaskList",
-        selectedDate
-    );
-
-}
-
-
-/* =========================
-   MÊS
-========================= */
-
-function changeMonth(amount){
+function changeMonth(direction){
 
     calendarDate.setMonth(
-        calendarDate.getMonth()+amount
+        calendarDate.getMonth()+direction
     );
 
     renderCalendar();
@@ -1558,245 +1268,30 @@ function changeMonth(amount){
 
 
 /* =========================
-   SEMANA
+   DIA SELECIONADO
 ========================= */
 
-function renderWeek(){
+function renderSelectedDate(){
 
-    const container =
-        document.getElementById("weekContent");
-
-    container.innerHTML="";
-
-    const base =
-        parseDate(selectedDate);
-
-    for(let i=0;i<7;i++){
-
-        const d =
-            new Date(
-                base.getFullYear(),
-                base.getMonth(),
-                base.getDate()+i
-            );
-
-        const str =
-            formatDate(d);
-
-        const p =
-            getProgress(str);
-
-        const card =
-            document.createElement("div");
-
-        card.className="week-card";
-
-        card.innerHTML=`
-
-            <div class="week-date">
-                ${d.toLocaleDateString(
-                    "pt-BR",
-                    {
-                        weekday:"long",
-                        day:"numeric",
-                        month:"long"
-                    }
-                )}
-            </div>
-
-            <div class="week-progress">
-                ${
-                    p.total
-                    ? `${p.done}/${p.total} cuidados concluídos — ${p.pct}%`
-                    : "Nenhum cuidado programado"
-                }
-            </div>
-
-            <div class="history-bar">
-
-                <div
-                    class="history-fill"
-                    style="width:${p.pct}%">
-                </div>
-
-            </div>
-
-        `;
-
-        container.appendChild(card);
-
-    }
-
-}
-
-
-/* =========================
-   ROTINA
-========================= */
-
-function renderRoutine(){
-
-    const container =
-        document.getElementById("routineContent");
-
-    const categories={};
-
-    allRoutines().forEach(r=>{
-
-        if(!categories[r.category]){
-            categories[r.category]=[];
-        }
-
-        categories[r.category].push(r);
-
-    });
-
-    container.innerHTML="";
-
-    Object.keys(categories).forEach(category=>{
-
-        const div =
-            document.createElement("div");
-
-        div.className="category";
-
-        div.innerHTML=`
-
-            <div class="category-title">
-                ${getCategoryEmoji(category)}
-                ${category}
-            </div>
-
-        `;
-
-        categories[category].forEach(r=>{
-
-            const item =
-                document.createElement("div");
-
-            item.className="routine-item";
-
-            const custom =
-                customRoutines.some(x=>x.id===r.id);
-
-            item.innerHTML=`
-
-                <div>
-                    <strong>${r.name}</strong>
-                    <br>
-                    <small>
-                        ${frequencyLabel(r.frequency)}
-                    </small>
-                </div>
-
-                ${
-                    custom
-                    ? `<button
-                        class="delete"
-                        onclick="deleteRoutine('${r.id}')">
-                        ×
-                       </button>`
-                    : ""
-                }
-
-            `;
-
-            div.appendChild(item);
-
-        });
-
-        container.appendChild(div);
-
-    });
-
-    renderGoals();
-
-}
-
-
-function getCategoryEmoji(category){
-
-    const e={
-        "Rosto":"🧴",
-        "Corpo":"🧖🏽‍♀️",
-        "Cabelo":"💇🏽‍♀️",
-        "Mãos e pés":"💅🏽",
-        "Procedimentos":"✨",
-        "Cuidados especiais":"🌷",
-        "Higiene":"🦷",
-        "Lábios":"💋",
-        "Cronograma capilar":"💆🏽‍♀️"
-    };
-
-    return e[category]||"✨";
-
-}
-
-
-/* =========================
-   ROTINA PERSONALIZADA
-========================= */
-
-function openRoutineModal(){
+    const date =
+        dateFromString(selectedDate);
 
     document.getElementById(
-        "routineModal"
-    ).classList.add("show");
+        "selectedDateTitle"
+    ).textContent =
+        date.toLocaleDateString(
+            "pt-BR",
+            {
+                weekday:"long",
+                day:"numeric",
+                month:"long"
+            }
+        );
 
-}
-
-
-function saveRoutine(){
-
-    const name =
-        document.getElementById("routineName")
-        .value.trim();
-
-    const frequency =
-        document.getElementById("routineFrequency")
-        .value;
-
-    if(!name) return;
-
-    customRoutines.push({
-
-        id:"custom-"+Date.now(),
-
-        name,
-
-        category:"Personalizados",
-
-        frequency,
-
-        start:formatDate(today)
-
-    });
-
-    localStorage.setItem(
-        "salaonamao_custom",
-        JSON.stringify(customRoutines)
+    renderTasks(
+        "selectedTasks",
+        date
     );
-
-    document.getElementById("routineName").value="";
-
-    closeModals();
-
-    renderAll();
-
-}
-
-
-function deleteRoutine(id){
-
-    customRoutines =
-        customRoutines.filter(x=>x.id!==id);
-
-    localStorage.setItem(
-        "salaonamao_custom",
-        JSON.stringify(customRoutines)
-    );
-
-    renderAll();
 
 }
 
@@ -1805,154 +1300,90 @@ function deleteRoutine(id){
    METAS
 ========================= */
 
-function openGoalModal(){
-
-    document.getElementById(
-        "goalModal"
-    ).classList.add("show");
-
-}
-
-
-function saveGoal(){
-
-    const name =
-        document.getElementById("goalName")
-        .value.trim();
-
-    if(!name) return;
-
-    goals.push({
-
-        id:Date.now(),
-
-        name,
-
-        progress:0
-
-    });
-
-    localStorage.setItem(
-        "salaonamao_goals",
-        JSON.stringify(goals)
-    );
-
-    document.getElementById("goalName").value="";
-
-    closeModals();
-
-    renderGoals();
-
-}
-
-
 function renderGoals(){
 
     const container =
         document.getElementById("goals");
 
-    container.innerHTML="";
+    if(!data.goals.length){
 
-    if(!goals.length){
-
-        container.innerHTML=`
-            <div style="
-                color:#999;
-                font-size:13px;
-                margin-bottom:10px">
-                Ainda não há metas cadastradas 🌷
-            </div>
-        `;
+        container.innerHTML =
+            `<div class="empty">
+                Você ainda não adicionou nenhuma meta.
+             </div>`;
 
         return;
-
     }
 
-    goals.forEach(goal=>{
+    container.innerHTML =
+        data.goals.map((goal,index) => {
 
-        const card =
-            document.createElement("div");
+            return `
+                <div class="goal">
 
-        card.className="goal-card";
+                    <input
+                        type="checkbox"
+                        ${goal.done ? "checked":""}
+                        onchange="toggleGoal(${index})"
+                    >
 
-        card.innerHTML=`
+                    <span>
+                        ${goal.name}
+                    </span>
 
-            <div class="goal-top">
+                    <button
+                        onclick="deleteGoal(${index})"
+                    >
+                        ×
+                    </button>
 
-                <div class="goal-name">
-                    ${goal.name}
                 </div>
+            `;
 
-                <button
-                    class="delete"
-                    onclick="deleteGoal(${goal.id})">
-                    ×
-                </button>
-
-            </div>
-
-            <div class="goal-progress">
-
-                <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value="${goal.progress}"
-                    style="width:100%"
-                    oninput="updateGoal(${goal.id},this.value)"
-                >
-
-                <div class="goal-bar">
-                    <div
-                        class="goal-fill"
-                        style="width:${goal.progress}%">
-                    </div>
-                </div>
-
-                <small style="color:#999">
-                    ${goal.progress}% concluído
-                </small>
-
-            </div>
-
-        `;
-
-        container.appendChild(card);
-
-    });
+        }).join("");
 
 }
 
 
-function updateGoal(id,value){
+function addGoal(){
 
-    const goal =
-        goals.find(x=>x.id===id);
+    const input =
+        document.getElementById("goalInput");
 
-    if(goal){
-        goal.progress=Number(value);
-    }
+    const value =
+        input.value.trim();
 
-    localStorage.setItem(
-        "salaonamao_goals",
-        JSON.stringify(goals)
-    );
+    if(!value) return;
 
+    data.goals.push({
+        name:value,
+        done:false
+    });
+
+    input.value = "";
+
+    save();
     renderGoals();
 
 }
 
 
-function deleteGoal(id){
+function toggleGoal(index){
 
-    goals =
-        goals.filter(x=>x.id!==id);
+    data.goals[index].done =
+        !data.goals[index].done;
 
-    localStorage.setItem(
-        "salaonamao_goals",
-        JSON.stringify(goals)
-    );
+    save();
+    renderGoals();
 
+}
+
+
+function deleteGoal(index){
+
+    data.goals.splice(index,1);
+
+    save();
     renderGoals();
 
 }
@@ -1967,83 +1398,132 @@ function renderHistory(){
     const container =
         document.getElementById("history");
 
-    container.innerHTML="";
-
     const dates =
-        Object.keys(completed)
-        .filter(date=>completed[date]?.length)
+        Object.keys(data.completed)
         .sort()
         .reverse();
 
     if(!dates.length){
 
-        container.innerHTML=`
-            <div style="
-                text-align:center;
-                color:#999;
-                padding:40px 10px">
-                Seu histórico aparecerá aqui conforme
-                você for completando seus cuidados. 🌷
-            </div>
-        `;
+        container.innerHTML =
+            `<div class="empty">
+                Seu histórico aparecerá aqui conforme você concluir suas tarefas. ✨
+             </div>`;
 
         return;
+    }
+
+    container.innerHTML =
+        dates.map(dateKey => {
+
+            const date =
+                dateFromString(dateKey);
+
+            const tasks =
+                getTasksForDate(date);
+
+            const completed =
+                tasks.filter(
+                    task => isDone(date,task.id)
+                );
+
+            if(!completed.length) return "";
+
+            return `
+                <div class="week-day">
+
+                    <div class="week-day-title">
+                        ${date.toLocaleDateString(
+                            "pt-BR",
+                            {
+                                weekday:"long",
+                                day:"numeric",
+                                month:"long"
+                            }
+                        )}
+                    </div>
+
+                    ${completed.map(task =>
+                        `<div class="small-task">
+                            ✓ ${task.name}
+                         </div>`
+                    ).join("")}
+
+                </div>
+            `;
+
+        }).join("");
+
+}
+
+
+/* =========================
+   SEMANA
+========================= */
+
+function renderWeek(){
+
+    const container =
+        document.getElementById("weekView");
+
+    const current =
+        new Date(today);
+
+    const day =
+        current.getDay();
+
+    const monday =
+        new Date(current);
+
+    monday.setDate(
+        current.getDate() -
+        (day === 0 ? 6 : day-1)
+    );
+
+    let html = "";
+
+    for(let i=0;i<7;i++){
+
+        const date =
+            new Date(monday);
+
+        date.setDate(
+            monday.getDate()+i
+        );
+
+        const tasks =
+            getTasksForDate(date);
+
+        html += `
+            <div class="week-day">
+
+                <div class="week-day-title">
+                    ${weekNames[date.getDay()]}
+                    —
+                    ${date.getDate()}/${date.getMonth()+1}
+                </div>
+
+                ${
+                    tasks.length
+                    ?
+                    tasks.map(task =>
+                        `<div class="small-task">
+                            ${isDone(date,task.id) ? "✓" : "○"}
+                            ${task.name}
+                         </div>`
+                    ).join("")
+                    :
+                    `<div class="small-task">
+                        Somente o básico diário 💕
+                     </div>`
+                }
+
+            </div>
+        `;
 
     }
 
-    dates.forEach(date=>{
-
-        const p =
-            getProgress(date);
-
-        const d =
-            parseDate(date);
-
-        const card =
-            document.createElement("div");
-
-        card.className="history-card";
-
-        card.innerHTML=`
-
-            <div class="history-date">
-                ${d.toLocaleDateString(
-                    "pt-BR",
-                    {
-                        weekday:"long",
-                        day:"numeric",
-                        month:"long",
-                        year:"numeric"
-                    }
-                )}
-            </div>
-
-            <div class="history-stats">
-
-                <span>
-                    ${p.done} de ${p.total} cuidados
-                </span>
-
-                <strong>
-                    ${p.pct}%
-                </strong>
-
-            </div>
-
-            <div class="history-bar">
-
-                <div
-                    class="history-fill"
-                    style="width:${p.pct}%">
-                </div>
-
-            </div>
-
-        `;
-
-        container.appendChild(card);
-
-    });
+    container.innerHTML = html;
 
 }
 
@@ -2052,68 +1532,52 @@ function renderHistory(){
    NAVEGAÇÃO
 ========================= */
 
-function showSection(id,button){
+function showPage(page,button){
 
-    document
-        .querySelectorAll(".section")
-        .forEach(s=>s.classList.remove("active"));
+    const pages = [
+        "Hoje",
+        "Calendario",
+        "Rotina",
+        "Historico",
+        "Semana"
+    ];
 
-    document
-        .getElementById(id)
-        .classList.add("active");
+    pages.forEach(name => {
 
-    document
-        .querySelectorAll(".nav button")
-        .forEach(b=>b.classList.remove("active"));
+        const el =
+            document.getElementById(
+                "page"+name
+            );
+
+        if(el){
+            el.classList.add("hidden");
+        }
+
+    });
+
+    document.getElementById(
+        "page"+page
+    ).classList.remove("hidden");
+
+    document.querySelectorAll(".nav-btn")
+        .forEach(btn =>
+            btn.classList.remove("active")
+        );
 
     button.classList.add("active");
 
-    if(id==="calendarSection"){
+    if(page === "Calendario"){
         renderCalendar();
-        renderSelectedDay();
+        renderSelectedDate();
     }
 
-    if(id==="historySection"){
+    if(page === "Historico"){
         renderHistory();
     }
 
-    if(id==="routineSection"){
-        renderRoutine();
-    }
-
-    if(id==="weekSection"){
+    if(page === "Semana"){
         renderWeek();
     }
-
-}
-
-
-function goToday(){
-
-    selectedDate =
-        formatDate(today);
-
-    calendarDate =
-        new Date(
-            today.getFullYear(),
-            today.getMonth(),
-            1
-        );
-
-    renderAll();
-
-}
-
-
-/* =========================
-   MODAIS
-========================= */
-
-function closeModals(){
-
-    document
-        .querySelectorAll(".modal")
-        .forEach(m=>m.classList.remove("show"));
 
 }
 
@@ -2125,9 +1589,9 @@ function closeModals(){
 function renderAll(){
 
     renderToday();
+    renderGoals();
     renderCalendar();
-    renderSelectedDay();
-    renderRoutine();
+    renderSelectedDate();
     renderHistory();
     renderWeek();
 
@@ -2135,7 +1599,7 @@ function renderAll(){
 
 
 /* =========================
-   INICIALIZAÇÃO
+   INICIAR
 ========================= */
 
 renderAll();
