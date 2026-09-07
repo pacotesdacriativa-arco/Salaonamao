@@ -2,2165 +2,2144 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
->
-
-<title>Meu Salão Particular</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SalãoNaMão</title>
 
 <style>
-:root{
-  --dourado:#c69a3d;
-  --dourado-escuro:#967023;
-  --dourado-claro:#f4e3b4;
-  --creme:#fffaf0;
-  --branco:#ffffff;
-  --texto:#453717;
-  --cinza:#786f5e;
-  --verde:#4d8c58;
-  --vermelho:#b84a4a;
-  --sombra:0 12px 35px rgba(124,91,24,.15);
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+:root{
+    --gold:#c9a24b;
+    --gold2:#e4c979;
+    --cream:#fffdf8;
+    --text:#403b35;
+    --muted:#958d81;
+    --line:#eee7d8;
+    --green:#72a87b;
 }
 
 body{
-  min-height:100vh;
-  font-family:Arial, Helvetica, sans-serif;
-  color:var(--texto);
-  background:
-    radial-gradient(circle at top left, #fff9e8 0, transparent 35%),
-    radial-gradient(circle at bottom right, #f4e3b4 0, transparent 35%),
-    linear-gradient(180deg,#ffffff,#fffaf0);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#fffdf9,#f9f6ef);
+    color:var(--text);
+    min-height:100vh;
+    padding-bottom:85px;
 }
 
-body::before{
-  content:"✦ ♡ ✦ ♡ ✦ ♡ ✦ ♡ ✦";
-  position:fixed;
-  inset:0;
-  z-index:-1;
-  color:var(--dourado);
-  opacity:.07;
-  font-size:30px;
-  line-height:100px;
-  word-spacing:30px;
-  pointer-events:none;
-}
-
-button,
-input,
-select,
-textarea{
-  font:inherit;
+button,input{
+    font:inherit;
 }
 
 button{
-  cursor:pointer;
+    cursor:pointer;
 }
 
-.container{
-  width:100%;
-  max-width:620px;
-  margin:auto;
-  padding:20px;
-  padding-bottom:55px;
+.app{
+    max-width:600px;
+    margin:auto;
 }
 
-.topo{
-  text-align:center;
-  padding:20px 5px 5px;
+/* HEADER */
+
+header{
+    padding:28px 20px 18px;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--line);
+    position:sticky;
+    top:0;
+    z-index:20;
+}
+
+.header-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
 }
 
 .logo{
-  width:92px;
-  height:92px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:50%;
-  color:white;
-  font-size:42px;
-  background:
-    linear-gradient(145deg,#f7dc94,#b9882f);
-  border:5px solid white;
-  box-shadow:
-    0 12px 30px rgba(150,112,35,.28),
-    inset 0 2px 6px rgba(255,255,255,.7);
-}
-
-h1{
-  margin-top:14px;
-  color:var(--dourado-escuro);
-  font-family:Georgia, serif;
-  font-size:30px;
-}
-
-.subtitulo{
-  margin-top:8px;
-  color:var(--cinza);
-  font-weight:bold;
-  line-height:1.5;
-}
-
-.card{
-  margin-top:18px;
-  padding:20px;
-  background:rgba(255,255,255,.94);
-  border:1px solid rgba(198,154,61,.28);
-  border-radius:28px;
-  box-shadow:var(--sombra);
-}
-
-.titulo-card{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  color:var(--dourado-escuro);
-  font-size:20px;
-  margin-bottom:6px;
-}
-
-.descricao{
-  color:var(--cinza);
-  line-height:1.45;
-  font-size:14px;
-}
-
-.data-hoje{
-  text-align:center;
-  color:var(--dourado-escuro);
-  font-weight:bold;
-  margin-top:12px;
-}
-
-.progresso-circulo{
-  width:150px;
-  height:150px;
-  margin:20px auto 12px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  background:conic-gradient(
-    var(--dourado) 0deg,
-    #eee7d9 0deg
-  );
-  box-shadow:0 10px 28px rgba(150,112,35,.16);
+    font-family:Georgia,serif;
+    font-size:27px;
+    color:#7f6428;
 }
-
-.progresso-circulo::before{
-  content:"";
-  position:absolute;
-  width:116px;
-  height:116px;
-  border-radius:50%;
-  background:white;
-}
-
-.numero-progresso{
-  position:relative;
-  z-index:1;
-  text-align:center;
+
+.logo span{
+    color:var(--gold);
 }
 
-.numero-progresso strong{
-  display:block;
-  font-size:30px;
-  color:var(--dourado-escuro);
+.subtitle{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:3px;
 }
 
-.numero-progresso span{
-  font-size:12px;
-  color:var(--cinza);
-  font-weight:bold;
+.today-btn{
+    border:1px solid var(--gold2);
+    background:#fffaf0;
+    color:#8b6d2d;
+    border-radius:20px;
+    padding:8px 12px;
+    font-size:12px;
 }
+
+/* CONTENT */
 
-.resumo{
-  text-align:center;
-  color:var(--cinza);
-  font-weight:bold;
-  margin-bottom:14px;
+main{
+    padding:20px;
 }
 
-.lista-hoje{
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+.section{
+    display:none;
 }
 
-.item-hoje{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:13px;
-  border-radius:18px;
-  border:1px solid #eadcb9;
-  background:var(--creme);
+.section.active{
+    display:block;
 }
 
-.item-hoje.concluido{
-  opacity:.72;
-  background:#f3f8f3;
-  border-color:#b7d5bd;
+/* TODAY */
+
+.greeting{
+    margin-bottom:18px;
 }
 
-.checkbox{
-  width:27px;
-  height:27px;
-  min-width:27px;
-  border-radius:9px;
-  border:2px solid var(--dourado);
-  background:white;
-  color:white;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:16px;
+.greeting h1{
+    font-family:Georgia,serif;
+    font-size:28px;
+    font-weight:500;
 }
 
-.item-hoje.concluido .checkbox{
-  border-color:var(--verde);
-  background:var(--verde);
+.date-big{
+    color:var(--gold);
+    font-size:14px;
+    margin-top:5px;
+    text-transform:capitalize;
 }
 
-.conteudo-item{
-  flex:1;
+.progress-card{
+    background:linear-gradient(135deg,#fffdf8,#fff9ed);
+    border:1px solid #ead9ae;
+    border-radius:24px;
+    padding:19px;
+    margin-bottom:20px;
+    box-shadow:0 8px 25px rgba(160,125,50,.08);
 }
 
-.nome-item{
-  font-weight:bold;
-  color:var(--texto);
+.progress-line{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:10px;
 }
 
-.item-hoje.concluido .nome-item{
-  text-decoration:line-through;
+.progress-line strong{
+    color:#7e6227;
 }
 
-.detalhe-item{
-  color:var(--cinza);
-  font-size:12px;
-  margin-top:4px;
-  line-height:1.35;
+.progress-bar{
+    width:100%;
+    height:9px;
+    background:#eee7d8;
+    border-radius:20px;
+    overflow:hidden;
 }
 
-.contador{
-  display:flex;
-  align-items:center;
-  gap:6px;
+.progress-fill{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
+    border-radius:20px;
+    transition:.3s;
 }
 
-.mini-btn{
-  width:31px;
-  height:31px;
-  border:none;
-  border-radius:10px;
-  background:var(--dourado);
-  color:white;
-  font-weight:bold;
-  font-size:18px;
+.progress-message{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:10px;
 }
 
-.contador-numero{
-  min-width:35px;
-  text-align:center;
-  font-weight:bold;
-  color:var(--dourado-escuro);
+/* TASKS */
+
+.day-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:22px 0 12px;
 }
 
-.vazio{
-  text-align:center;
-  padding:20px 10px;
-  color:var(--cinza);
-  font-weight:bold;
-  line-height:1.5;
+.day-title h2{
+    font-size:17px;
 }
 
-.categorias{
-  display:flex;
-  flex-direction:column;
-  gap:15px;
-  margin-top:15px;
+.task-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:14px;
+    margin-bottom:9px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 4px 15px rgba(80,60,30,.04);
 }
 
-.categoria{
-  border:1px solid #eadcb9;
-  border-radius:21px;
-  overflow:hidden;
-  background:#fffdfa;
+.check{
+    width:25px;
+    height:25px;
+    border:1.5px solid #d9c99d;
+    border-radius:50%;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    background:white;
 }
 
-.categoria-topo{
-  padding:14px;
-  color:white;
-  background:linear-gradient(135deg,#a77d29,#d5b35e);
-  font-weight:bold;
-  font-size:17px;
+.task-card.done .check{
+    background:var(--gold);
+    border-color:var(--gold);
 }
 
-.rotina{
-  padding:14px;
-  border-bottom:1px solid #eee4ca;
+.task-card.done .check::after{
+    content:"✓";
+    font-size:15px;
 }
 
-.rotina:last-child{
-  border-bottom:none;
+.task-info{
+    flex:1;
 }
 
-.rotina-linha{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
+.task-name{
+    font-size:14px;
+    font-weight:600;
 }
 
-.rotina-info{
-  flex:1;
+.task-frequency{
+    color:var(--muted);
+    font-size:11px;
+    margin-top:3px;
 }
 
-.rotina-nome{
-  font-weight:bold;
-  line-height:1.35;
+.task-card.done .task-name{
+    text-decoration:line-through;
+    opacity:.55;
 }
+
+/* CALENDAR */
 
-.rotina-frequencia{
-  color:var(--cinza);
-  font-size:13px;
-  margin-top:4px;
+.calendar-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
 }
 
-.proxima-data{
-  margin-top:6px;
-  font-size:12px;
-  font-weight:bold;
-  color:var(--dourado-escuro);
+.calendar-header h1{
+    font-family:Georgia,serif;
+    font-weight:500;
+    text-transform:capitalize;
 }
 
-.acoes{
-  display:flex;
-  gap:6px;
+.arrow{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:white;
+    color:#8c6e31;
 }
 
-.acao{
-  border:none;
-  padding:8px 10px;
-  border-radius:10px;
-  font-size:12px;
-  font-weight:bold;
+.calendar{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:14px;
+    box-shadow:0 8px 25px rgba(80,60,30,.05);
 }
 
-.editar{
-  color:var(--dourado-escuro);
-  background:#f9ecc9;
+.weekdays,.days{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:5px;
 }
 
-.excluir{
-  color:var(--vermelho);
-  background:#fdeaea;
+.weekdays div{
+    text-align:center;
+    color:var(--muted);
+    font-size:10px;
+    padding:6px 0;
 }
 
-.btn{
-  width:100%;
-  border:none;
-  border-radius:18px;
-  padding:15px;
-  margin-top:13px;
-  font-weight:bold;
-  color:white;
-  background:linear-gradient(135deg,#9b7021,#d8b65f,#ad7e29);
-  box-shadow:0 8px 22px rgba(150,112,35,.23);
+.day{
+    min-height:53px;
+    border-radius:14px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    position:relative;
+    border:1px solid transparent;
 }
 
-.btn-claro{
-  color:var(--dourado-escuro);
-  background:white;
-  border:1px solid var(--dourado-claro);
-  box-shadow:none;
+.day:not(.empty){
+    cursor:pointer;
 }
 
-.btn-vermelho{
-  background:var(--vermelho);
+.day.selected{
+    background:#fff7df;
+    border-color:#dfc476;
+    color:#85672b;
+    font-weight:bold;
 }
 
-.campo{
-  margin-top:13px;
+.day.today{
+    box-shadow:inset 0 0 0 1.5px var(--gold);
 }
 
-label{
-  display:block;
-  margin-bottom:6px;
-  color:var(--dourado-escuro);
-  font-weight:bold;
-  font-size:14px;
+.day-dot{
+    width:5px;
+    height:5px;
+    background:var(--gold);
+    border-radius:50%;
+    margin-top:5px;
 }
 
-input,
-select,
-textarea{
-  width:100%;
-  padding:13px;
-  color:var(--texto);
-  border:1px solid #ddc98e;
-  border-radius:15px;
-  outline:none;
-  background:#fffdf8;
+.day.complete .day-dot{
+    background:var(--green);
 }
 
-input:focus,
-select:focus,
-textarea:focus{
-  border-color:var(--dourado);
-  box-shadow:0 0 0 3px rgba(198,154,61,.12);
+/* WEEK */
+
+.week-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:15px;
+    margin-bottom:10px;
 }
 
-textarea{
-  resize:vertical;
-  min-height:80px;
+.week-date{
+    color:#80642c;
+    font-weight:700;
+    margin-bottom:8px;
 }
 
-.duas-colunas{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+.week-progress{
+    font-size:12px;
+    color:var(--muted);
 }
+
+/* ROUTINE */
 
-.meta{
-  padding:14px;
-  margin-top:10px;
-  border-radius:17px;
-  border:1px solid #eadcb9;
-  background:var(--creme);
+.category{
+    margin-bottom:22px;
 }
 
-.meta-topo{
-  display:flex;
-  align-items:flex-start;
-  gap:10px;
+.category-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:Georgia,serif;
+    font-size:19px;
+    margin-bottom:10px;
+    color:#745923;
 }
 
-.meta-info{
-  flex:1;
+.routine-item{
+    background:white;
+    border:1px solid var(--line);
+    padding:13px;
+    border-radius:16px;
+    margin-bottom:7px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-.meta-nome{
-  font-weight:bold;
+.routine-item small{
+    color:var(--muted);
 }
 
-.meta-concluida .meta-nome{
-  text-decoration:line-through;
-  color:var(--cinza);
+.delete{
+    border:none;
+    background:none;
+    color:#c8a98a;
+    font-size:17px;
 }
 
-.meta-observacao{
-  margin-top:5px;
-  color:var(--cinza);
-  font-size:13px;
-  line-height:1.4;
+/* GOALS */
+
+.goal-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:15px;
+    margin-bottom:10px;
 }
 
-.historico{
-  padding:13px;
-  margin-top:9px;
-  border-radius:16px;
-  border-left:5px solid var(--dourado);
-  background:#fffaf0;
+.goal-top{
+    display:flex;
+    justify-content:space-between;
 }
 
-.historico strong{
-  color:var(--dourado-escuro);
+.goal-name{
+    font-weight:600;
 }
 
-.historico p{
-  color:var(--cinza);
-  margin-top:5px;
-  font-size:13px;
-  line-height:1.45;
+.goal-progress{
+    margin-top:12px;
 }
 
-.navegacao{
-  position:sticky;
-  bottom:12px;
-  z-index:10;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:6px;
-  padding:8px;
-  margin-top:20px;
-  border-radius:20px;
-  border:1px solid #eadcb9;
-  background:rgba(255,255,255,.96);
-  box-shadow:0 10px 30px rgba(80,60,20,.15);
-  backdrop-filter:blur(8px);
+.goal-bar{
+    height:7px;
+    background:#eee7d8;
+    border-radius:10px;
+    overflow:hidden;
 }
 
-.nav-btn{
-  border:none;
-  border-radius:14px;
-  padding:10px 5px;
-  background:transparent;
-  color:var(--cinza);
-  font-size:11px;
-  font-weight:bold;
+.goal-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--gold),var(--gold2));
 }
 
-.nav-btn.ativo{
-  background:linear-gradient(135deg,#a77d29,#d8b65f);
-  color:white;
+.add-btn{
+    width:100%;
+    padding:14px;
+    border-radius:17px;
+    border:1px dashed #d8bd77;
+    background:#fffaf0;
+    color:#86672b;
+    margin-top:5px;
 }
 
-.pagina{
-  display:none;
+/* HISTORY */
+
+.history-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:16px;
+    margin-bottom:12px;
 }
 
-.pagina.ativa{
-  display:block;
+.history-date{
+    font-family:Georgia,serif;
+    font-size:18px;
+    color:#765b25;
 }
 
-.aviso{
-  padding:13px;
-  margin-top:14px;
-  border-radius:15px;
-  background:#fff7df;
-  border:1px solid #ead08b;
-  color:#72551b;
-  font-size:12px;
-  line-height:1.5;
+.history-stats{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+    color:var(--muted);
+    font-size:12px;
 }
 
-.modal-fundo{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  padding:18px;
-  align-items:center;
-  justify-content:center;
-  background:rgba(42,32,13,.52);
+.history-bar{
+    height:7px;
+    background:#eee7d8;
+    border-radius:10px;
+    margin-top:10px;
+    overflow:hidden;
 }
 
-.modal-fundo.aberto{
-  display:flex;
+.history-fill{
+    height:100%;
+    background:var(--gold);
 }
+
+/* MODAL */
 
 .modal{
-  width:100%;
-  max-width:520px;
-  max-height:92vh;
-  overflow:auto;
-  padding:20px;
-  border-radius:25px;
-  background:white;
-  box-shadow:0 25px 60px rgba(0,0,0,.25);
+    position:fixed;
+    inset:0;
+    background:rgba(50,40,25,.35);
+    backdrop-filter:blur(5px);
+    display:none;
+    align-items:flex-end;
+    justify-content:center;
+    z-index:100;
 }
 
-.modal h2{
-  color:var(--dourado-escuro);
-  margin-bottom:4px;
+.modal.show{
+    display:flex;
 }
 
-.modal-botoes{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
-}
-
-footer{
-  text-align:center;
-  color:var(--dourado-escuro);
-  font-size:12px;
-  font-weight:bold;
-  margin-top:22px;
-}
-
-@media(max-width:420px){
-  .container{
-    padding:14px;
-  }
-
-  h1{
-    font-size:27px;
-  }
-
-  .card{
-    padding:17px;
-  }
-
-  .duas-colunas{
-    grid-template-columns:1fr;
-  }
-
-  .rotina-linha{
-    flex-wrap:wrap;
-  }
-
-  .acoes{
+.modal-box{
     width:100%;
-    justify-content:flex-end;
-  }
+    max-width:600px;
+    background:#fffdf8;
+    border-radius:28px 28px 0 0;
+    padding:25px 20px 30px;
+    animation:up .25s ease;
+}
+
+@keyframes up{
+    from{transform:translateY(100%);}
+    to{transform:translateY(0);}
+}
+
+.modal-box h2{
+    font-family:Georgia,serif;
+    margin-bottom:15px;
+    color:#765a24;
+}
+
+.modal-box input,
+.modal-box select{
+    width:100%;
+    padding:13px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:white;
+    margin-bottom:10px;
+    outline:none;
+}
+
+.save-btn{
+    width:100%;
+    border:none;
+    background:linear-gradient(135deg,#c29a43,#e1c16d);
+    color:white;
+    padding:14px;
+    border-radius:16px;
+    font-weight:bold;
+}
+
+.close-btn{
+    width:100%;
+    border:none;
+    background:#f4efe4;
+    color:#806c4b;
+    padding:13px;
+    border-radius:16px;
+    margin-top:8px;
+}
+
+/* NAV */
+
+.nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:74px;
+    background:rgba(255,255,255,.94);
+    backdrop-filter:blur(15px);
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:center;
+    z-index:50;
+}
+
+.nav-inner{
+    width:100%;
+    max-width:600px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+}
+
+.nav button{
+    border:none;
+    background:none;
+    color:#a49a88;
+    font-size:10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:4px;
+}
+
+.nav button span{
+    font-size:20px;
+}
+
+.nav button.active{
+    color:#9a772f;
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(min-width:601px){
+    body{
+        padding-bottom:20px;
+    }
+
+    .nav{
+        position:sticky;
+        bottom:0;
+        margin-top:30px;
+    }
+
+    .nav-inner{
+        border:1px solid var(--line);
+        border-radius:20px;
+        overflow:hidden;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="app">
 
-  <header class="topo">
-    <div class="logo">✨</div>
-    <h1>Meu Salão Particular</h1>
-    <p class="subtitulo">
-      Minha rotina de beleza, autocuidado e metas
-    </p>
-  </header>
-
-  <main>
-
-    <!-- PÁGINA HOJE -->
-    <section class="pagina ativa" id="paginaHoje">
-
-      <div class="card">
-        <h2 class="titulo-card">✨ Minha rotina de hoje</h2>
-
-        <p class="descricao">
-          Marque cada cuidado realizado e acompanhe seu progresso.
-        </p>
-
-        <div class="data-hoje" id="dataHoje"></div>
-
-        <div class="progresso-circulo" id="circuloProgresso">
-          <div class="numero-progresso">
-            <strong id="porcentagemHoje">0%</strong>
-            <span>concluído hoje</span>
-          </div>
+<header>
+    <div class="header-top">
+        <div>
+            <div class="logo">Salão<span>NaMão</span></div>
+            <div class="subtitle">meu planner de autocuidado ✨</div>
         </div>
 
-        <div class="resumo" id="resumoHoje">
-          0 de 0 cuidados concluídos
+        <button class="today-btn" onclick="goToday()">Hoje</button>
+    </div>
+</header>
+
+<main>
+
+<!-- HOJE -->
+
+<section id="todaySection" class="section active">
+
+    <div class="greeting">
+        <h1>Meu dia ✨</h1>
+        <div class="date-big" id="todayDate"></div>
+    </div>
+
+    <div class="progress-card">
+        <div class="progress-line">
+            <strong>Progresso de hoje</strong>
+            <strong id="progressText">0%</strong>
         </div>
 
-        <div class="lista-hoje" id="listaHoje"></div>
-      </div>
-
-      <div class="card">
-        <h2 class="titulo-card">📝 Anotação do dia</h2>
-
-        <p class="descricao">
-          Registre como você se sentiu ou alguma observação sobre sua rotina.
-        </p>
-
-        <div class="campo">
-          <textarea
-            id="anotacaoHoje"
-            placeholder="Exemplo: meu cabelo ficou mais macio hoje..."
-          ></textarea>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
         </div>
 
-        <button class="btn" onclick="salvarAnotacaoHoje()">
-          Salvar anotação
-        </button>
-      </div>
+        <div class="progress-message" id="progressMessage">
+            Vamos começar? 💛
+        </div>
+    </div>
 
-    </section>
+    <div id="todayTasks"></div>
 
-    <!-- PÁGINA ROTINAS -->
-    <section class="pagina" id="paginaRotinas">
+</section>
 
-      <div class="card">
-        <h2 class="titulo-card">👑 Meus cuidados</h2>
 
-        <p class="descricao">
-          Todas as rotinas podem ser editadas, removidas ou substituídas.
-        </p>
+<!-- CALENDÁRIO -->
 
-        <button class="btn" onclick="abrirModalRotina()">
-          + Adicionar novo cuidado
-        </button>
+<section id="calendarSection" class="section">
 
-        <div class="categorias" id="listaRotinas"></div>
-      </div>
+    <div class="calendar-header">
+        <button class="arrow" onclick="changeMonth(-1)">‹</button>
+        <h1 id="monthTitle"></h1>
+        <button class="arrow" onclick="changeMonth(1)">›</button>
+    </div>
 
-    </section>
+    <div class="calendar">
 
-    <!-- PÁGINA METAS -->
-    <section class="pagina" id="paginaMetas">
-
-      <div class="card">
-        <h2 class="titulo-card">💖 Metas para ficar mais bonita</h2>
-
-        <p class="descricao">
-          Crie suas próprias metas e marque quando conquistar.
-        </p>
-
-        <div class="campo">
-          <label>Nome da meta</label>
-          <input
-            type="text"
-            id="novaMeta"
-            placeholder="Exemplo: deixar o cabelo crescer"
-          >
+        <div class="weekdays">
+            <div>DOM</div>
+            <div>SEG</div>
+            <div>TER</div>
+            <div>QUA</div>
+            <div>QUI</div>
+            <div>SEX</div>
+            <div>SÁB</div>
         </div>
 
-        <div class="campo">
-          <label>Observação opcional</label>
-          <textarea
-            id="observacaoMeta"
-            placeholder="Como pretende alcançar essa meta?"
-          ></textarea>
-        </div>
+        <div class="days" id="calendarDays"></div>
 
-        <button class="btn" onclick="adicionarMeta()">
-          Adicionar meta
-        </button>
+    </div>
 
-        <div id="listaMetas"></div>
-      </div>
+    <div id="selectedDayTasks"></div>
 
-    </section>
+</section>
 
-    <!-- PÁGINA HISTÓRICO -->
-    <section class="pagina" id="paginaHistorico">
 
-      <div class="card">
-        <h2 class="titulo-card">📜 Histórico de autocuidado</h2>
+<!-- ROTINA -->
 
-        <p class="descricao">
-          Veja o que foi realizado nos últimos dias.
-        </p>
+<section id="routineSection" class="section">
 
-        <div id="historicoDias"></div>
-      </div>
+    <div class="greeting">
+        <h1>Minha rotina 💛</h1>
+        <div class="date-big">cuidados programados</div>
+    </div>
 
-      <div class="card">
-        <h2 class="titulo-card">⚙️ Dados do sistema</h2>
+    <div id="routineContent"></div>
 
-        <button class="btn btn-claro" onclick="exportarDados()">
-          Copiar backup dos dados
-        </button>
-
-        <button class="btn btn-vermelho" onclick="apagarTudo()">
-          Apagar todos os dados
-        </button>
-      </div>
-
-    </section>
-
-  </main>
-
-  <nav class="navegacao">
-    <button
-      class="nav-btn ativo"
-      data-pagina="paginaHoje"
-      onclick="trocarPagina('paginaHoje',this)"
-    >
-      ✨<br>Hoje
+    <button class="add-btn" onclick="openRoutineModal()">
+        ＋ Adicionar cuidado personalizado
     </button>
 
-    <button
-      class="nav-btn"
-      data-pagina="paginaRotinas"
-      onclick="trocarPagina('paginaRotinas',this)"
-    >
-      👑<br>Cuidados
+    <div style="height:20px"></div>
+
+    <h2 style="font-family:Georgia,serif;color:#765b25;margin-bottom:12px">
+        🎯 Minhas metas
+    </h2>
+
+    <div id="goals"></div>
+
+    <button class="add-btn" onclick="openGoalModal()">
+        ＋ Adicionar meta
     </button>
 
-    <button
-      class="nav-btn"
-      data-pagina="paginaMetas"
-      onclick="trocarPagina('paginaMetas',this)"
-    >
-      💖<br>Metas
-    </button>
+</section>
 
-    <button
-      class="nav-btn"
-      data-pagina="paginaHistorico"
-      onclick="trocarPagina('paginaHistorico',this)"
-    >
-      📜<br>Histórico
-    </button>
-  </nav>
 
-  <div class="aviso">
-    Este sistema serve como agenda pessoal. Ajuste as frequências conforme
-    sua rotina e interrompa qualquer produto que cause irritação ou desconforto.
-  </div>
+<!-- HISTÓRICO -->
 
-  <footer>Meu Salão Particular ✨</footer>
+<section id="historySection" class="section">
+
+    <div class="greeting">
+        <h1>Meu histórico 📖</h1>
+        <div class="date-big">tudo que você já realizou</div>
+    </div>
+
+    <div id="history"></div>
+
+</section>
+
+
+<!-- SEMANA -->
+
+<section id="weekSection" class="section">
+
+    <div class="greeting">
+        <h1>Minha semana 🌷</h1>
+        <div class="date-big">visão dos próximos dias</div>
+    </div>
+
+    <div id="weekContent"></div>
+
+</section>
+
+</main>
+
+
+<!-- MENU -->
+
+<nav class="nav">
+    <div class="nav-inner">
+
+        <button class="active" onclick="showSection('todaySection',this)">
+            <span>🏠</span>
+            Hoje
+        </button>
+
+        <button onclick="showSection('calendarSection',this)">
+            <span>📅</span>
+            Calendário
+        </button>
+
+        <button onclick="showSection('routineSection',this)">
+            <span>✨</span>
+            Rotina
+        </button>
+
+        <button onclick="showSection('historySection',this)">
+            <span>📖</span>
+            Histórico
+        </button>
+
+        <button onclick="showSection('weekSection',this)">
+            <span>🗓️</span>
+            Semana
+        </button>
+
+    </div>
+</nav>
+
+
+<!-- MODAL ROTINA -->
+
+<div class="modal" id="routineModal">
+    <div class="modal-box">
+
+        <h2>Adicionar cuidado ✨</h2>
+
+        <input id="routineName" placeholder="Ex: Hidratar mãos">
+
+        <select id="routineFrequency">
+            <option value="daily">Todos os dias</option>
+            <option value="2days">A cada 2 dias</option>
+            <option value="weekly">Toda semana</option>
+            <option value="15days">A cada 15 dias</option>
+            <option value="30days">A cada 30 dias</option>
+        </select>
+
+        <button class="save-btn" onclick="saveRoutine()">
+            Salvar cuidado
+        </button>
+
+        <button class="close-btn" onclick="closeModals()">
+            Cancelar
+        </button>
+
+    </div>
+</div>
+
+
+<!-- MODAL META -->
+
+<div class="modal" id="goalModal">
+    <div class="modal-box">
+
+        <h2>Nova meta 🎯</h2>
+
+        <input id="goalName" placeholder="Ex: Cuidar melhor do meu cabelo">
+
+        <button class="save-btn" onclick="saveGoal()">
+            Adicionar meta
+        </button>
+
+        <button class="close-btn" onclick="closeModals()">
+            Cancelar
+        </button>
+
+    </div>
+</div>
 
 </div>
 
-<!-- MODAL DE ROTINA -->
-<div class="modal-fundo" id="modalRotina">
-  <div class="modal">
-
-    <h2 id="tituloModal">Novo cuidado</h2>
-
-    <p class="descricao">
-      Personalize o nome, a categoria e a frequência.
-    </p>
-
-    <input type="hidden" id="rotinaEditandoId">
-
-    <div class="campo">
-      <label>Nome do cuidado</label>
-      <input
-        type="text"
-        id="nomeRotina"
-        placeholder="Exemplo: hidratar as mãos"
-      >
-    </div>
-
-    <div class="campo">
-      <label>Categoria</label>
-      <select id="categoriaRotina">
-        <option value="Cabelo">💇‍♀️ Cabelo</option>
-        <option value="Unhas">💅 Unhas</option>
-        <option value="Rosto">✨ Rosto</option>
-        <option value="Corpo">🧴 Corpo</option>
-        <option value="Cílios">👁️ Cílios</option>
-        <option value="Higiene">🦷 Higiene</option>
-        <option value="Hábitos">💖 Hábitos de beleza</option>
-        <option value="Outros">🌸 Outros</option>
-      </select>
-    </div>
-
-    <div class="campo">
-      <label>Tipo de frequência</label>
-      <select id="tipoFrequencia" onchange="ajustarCamposFrequencia()">
-        <option value="vezesDia">Várias vezes por dia</option>
-        <option value="diario">Todos os dias</option>
-        <option value="diasSemana">Dias específicos da semana</option>
-        <option value="intervalo">A cada determinada quantidade de dias</option>
-      </select>
-    </div>
-
-    <div class="campo" id="campoQuantidadeDia">
-      <label>Quantas vezes por dia?</label>
-      <input
-        type="number"
-        id="quantidadeDia"
-        min="1"
-        max="20"
-        value="1"
-      >
-    </div>
-
-    <div class="campo" id="campoDiasSemana" style="display:none">
-      <label>Dias da semana</label>
-
-      <div class="duas-colunas">
-        <label><input type="checkbox" class="dia-semana" value="0"> Domingo</label>
-        <label><input type="checkbox" class="dia-semana" value="1"> Segunda</label>
-        <label><input type="checkbox" class="dia-semana" value="2"> Terça</label>
-        <label><input type="checkbox" class="dia-semana" value="3"> Quarta</label>
-        <label><input type="checkbox" class="dia-semana" value="4"> Quinta</label>
-        <label><input type="checkbox" class="dia-semana" value="5"> Sexta</label>
-        <label><input type="checkbox" class="dia-semana" value="6"> Sábado</label>
-      </div>
-    </div>
-
-    <div class="campo" id="campoIntervalo" style="display:none">
-      <label>Repetir a cada quantos dias?</label>
-      <input
-        type="number"
-        id="intervaloDias"
-        min="1"
-        value="7"
-      >
-    </div>
-
-    <div class="campo" id="campoDataBase" style="display:none">
-      <label>Data inicial ou última realização</label>
-      <input type="date" id="dataBaseRotina">
-    </div>
-
-    <div class="campo">
-      <label>Observação opcional</label>
-      <textarea
-        id="observacaoRotina"
-        placeholder="Exemplo: usar óleo vegetal antes de lavar"
-      ></textarea>
-    </div>
-
-    <div class="modal-botoes">
-      <button class="btn btn-claro" onclick="fecharModalRotina()">
-        Cancelar
-      </button>
-
-      <button class="btn" onclick="salvarRotina()">
-        Salvar
-      </button>
-    </div>
-
-  </div>
-</div>
 
 <script>
-const CHAVE_DADOS = "meuSalaoParticularDourado";
 
-const nomesDias = [
-  "Domingo",
-  "Segunda-feira",
-  "Terça-feira",
-  "Quarta-feira",
-  "Quinta-feira",
-  "Sexta-feira",
-  "Sábado"
+/* =========================
+   DATA
+========================= */
+
+const today = new Date();
+
+let selectedDate = formatDate(today);
+
+let calendarDate = new Date(
+    today.getFullYear(),
+    today.getMonth(),
+    1
+);
+
+
+/* =========================
+   ROTINAS PRINCIPAIS
+========================= */
+
+const defaultRoutines = [
+
+{
+    id:"face-water",
+    name:"Água micelar",
+    category:"Rosto",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"face-soap",
+    name:"Lavar o rosto com sabonete",
+    category:"Rosto",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"face-moist",
+    name:"Hidratar o rosto",
+    category:"Rosto",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"body-cream",
+    name:"Creme corporal",
+    category:"Corpo",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"body-oil",
+    name:"Óleo corporal",
+    category:"Corpo",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"perfume",
+    name:"Perfume",
+    category:"Corpo",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"body-scrub",
+    name:"Esfoliação corporal",
+    category:"Corpo",
+    frequency:"2days",
+    start:formatDate(today)
+},
+
+{
+    id:"dolomita",
+    name:"Dolomita",
+    category:"Cuidados especiais",
+    frequency:"2days",
+    start:formatDate(today)
+},
+
+{
+    id:"clay",
+    name:"Argila para rosto e corpo",
+    category:"Cuidados especiais",
+    frequency:"2days",
+    start:formatDate(today)
+},
+
+{
+    id:"ears",
+    name:"Limpar as orelhas",
+    category:"Cuidados especiais",
+    frequency:"2days",
+    start:formatDate(today)
+},
+
+{
+    id:"hands",
+    name:"Hidratar as mãos",
+    category:"Mãos e pés",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"hand-nails",
+    name:"Cuidar das unhas das mãos",
+    category:"Mãos e pés",
+    frequency:"weekly",
+    start:formatDate(today)
+},
+
+{
+    id:"foot-nails",
+    name:"Cuidar das unhas dos pés",
+    category:"Mãos e pés",
+    frequency:"15days",
+    start:formatDate(today)
+},
+
+{
+    id:"eyebrow",
+    name:"Sobrancelha e buço",
+    category:"Procedimentos",
+    frequency:"weekly",
+    start:formatDate(today)
+},
+
+{
+    id:"lashes",
+    name:"Cílios tufinho",
+    category:"Procedimentos",
+    frequency:"weekly",
+    start:formatDate(today)
+},
+
+{
+    id:"moon",
+    name:"Banho de lua",
+    category:"Procedimentos",
+    frequency:"15days",
+    start:formatDate(today)
+},
+
+{
+    id:"hair-oil",
+    name:"Óleo no cabelo",
+    category:"Cabelo",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"keratin",
+    name:"Queratinização",
+    category:"Cabelo",
+    frequency:"15days",
+    start:formatDate(today)
+},
+
+{
+    id:"oiling",
+    name:"Umectação",
+    category:"Cabelo",
+    frequency:"15days",
+    start:formatDate(today)
+},
+
+{
+    id:"progressive",
+    name:"Progressiva",
+    category:"Cabelo",
+    frequency:"90days",
+    start:formatDate(today)
+},
+
+{
+    id:"haircut",
+    name:"Corte das pontas",
+    category:"Cabelo",
+    frequency:"90days",
+    start:formatDate(today)
+},
+
+{
+    id:"brush1",
+    name:"Escovar os dentes — manhã",
+    category:"Higiene",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"brush2",
+    name:"Escovar os dentes — tarde",
+    category:"Higiene",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"brush3",
+    name:"Escovar os dentes — noite",
+    category:"Higiene",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"floss",
+    name:"Fio dental",
+    category:"Higiene",
+    frequency:"daily",
+    start:formatDate(today)
+},
+
+{
+    id:"lip",
+    name:"Lip balm",
+    category:"Lábios",
+    frequency:"daily",
+    start:formatDate(today)
+}
+
 ];
 
-const iconesCategorias = {
-  Cabelo:"💇‍♀️",
-  Unhas:"💅",
-  Rosto:"✨",
-  Corpo:"🧴",
-  Cílios:"👁️",
-  Higiene:"🦷",
-  Hábitos:"💖",
-  Outros:"🌸"
+
+/* =========================
+   CRONOGRAMA CAPILAR
+========================= */
+
+const hairSchedule = {
+    1:"Hidratação",
+    3:"Nutrição",
+    5:"Reconstrução"
 };
 
-function gerarId(){
-  return Date.now().toString(36) +
-    Math.random().toString(36).slice(2,8);
+
+/* =========================
+   LOCAL STORAGE
+========================= */
+
+let routines =
+    JSON.parse(localStorage.getItem("salaonamao_routines"))
+    || defaultRoutines;
+
+let completed =
+    JSON.parse(localStorage.getItem("salaonamao_completed"))
+    || {};
+
+let goals =
+    JSON.parse(localStorage.getItem("salaonamao_goals"))
+    || [];
+
+let customRoutines =
+    JSON.parse(localStorage.getItem("salaonamao_custom"))
+    || [];
+
+
+/* =========================
+   UTILIDADES
+========================= */
+
+function formatDate(date){
+
+    const y = date.getFullYear();
+
+    const m = String(date.getMonth()+1).padStart(2,"0");
+
+    const d = String(date.getDate()).padStart(2,"0");
+
+    return `${y}-${m}-${d}`;
 }
 
-function paraISO(data){
-  const ano = data.getFullYear();
-  const mes = String(data.getMonth() + 1).padStart(2,"0");
-  const dia = String(data.getDate()).padStart(2,"0");
 
-  return `${ano}-${mes}-${dia}`;
+function parseDate(str){
+
+    const parts = str.split("-");
+
+    return new Date(
+        Number(parts[0]),
+        Number(parts[1])-1,
+        Number(parts[2])
+    );
 }
 
-function hojeISO(){
-  return paraISO(new Date());
+
+function daysBetween(a,b){
+
+    const oneDay = 1000*60*60*24;
+
+    return Math.floor(
+        (parseDate(b)-parseDate(a))/oneDay
+    );
 }
 
-function criarDataLocal(dataISO){
-  if(!dataISO) return new Date();
 
-  const [ano,mes,dia] = dataISO.split("-").map(Number);
+function frequencyLabel(freq){
 
-  return new Date(ano,mes - 1,dia,12,0,0);
+    const labels = {
+        daily:"Todos os dias",
+        "2days":"A cada 2 dias",
+        weekly:"1x por semana",
+        "15days":"A cada 15 dias",
+        "30days":"A cada 30 dias",
+        "90days":"A cada 3 meses"
+    };
+
+    return labels[freq] || "";
 }
 
-function adicionarDias(dataISO,quantidade){
-  const data = criarDataLocal(dataISO);
 
-  data.setDate(data.getDate() + quantidade);
+/* =========================
+   VERIFICA SE A TAREFA CAI NO DIA
+========================= */
 
-  return paraISO(data);
-}
+function happensOn(routine,dateStr){
 
-function diasEntre(inicioISO,fimISO){
-  const inicio = criarDataLocal(inicioISO);
-  const fim = criarDataLocal(fimISO);
+    const date = parseDate(dateStr);
+    const start = parseDate(routine.start);
 
-  return Math.round(
-    (fim.getTime() - inicio.getTime()) / 86400000
-  );
-}
+    const diff = daysBetween(
+        routine.start,
+        dateStr
+    );
 
-function formatarData(dataISO){
-  if(!dataISO) return "";
+    if(diff < 0) return false;
 
-  return criarDataLocal(dataISO).toLocaleDateString("pt-BR");
-}
-
-function formatarDataCompleta(dataISO){
-  return criarDataLocal(dataISO).toLocaleDateString("pt-BR",{
-    weekday:"long",
-    day:"2-digit",
-    month:"long",
-    year:"numeric"
-  });
-}
-
-function criarRotinasPadrao(){
-  const hoje = hojeISO();
-
-  return [
-    {
-      id:gerarId(),
-      nome:"Cronograma capilar",
-      categoria:"Cabelo",
-      tipo:"diasSemana",
-      diasSemana:[1,3,6],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:"Alternar hidratação, nutrição e reconstrução."
-    },
-    {
-      id:gerarId(),
-      nome:"Queratina",
-      categoria:"Cabelo",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:15,
-      dataBase:hoje,
-      observacao:"Registrar somente quando utilizar."
-    },
-    {
-      id:gerarId(),
-      nome:"Umectação",
-      categoria:"Cabelo",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:15,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Progressiva",
-      categoria:"Cabelo",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:90,
-      dataBase:hoje,
-      observacao:"Aproximadamente de 3 em 3 meses."
-    },
-    {
-      id:gerarId(),
-      nome:"Cortar as pontas",
-      categoria:"Cabelo",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:90,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Passar óleo no cabelo",
-      categoria:"Cabelo",
-      tipo:"vezesDia",
-      diasSemana:[],
-      quantidade:3,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:"Três vezes ao dia."
-    },
-    {
-      id:gerarId(),
-      nome:"Fazer unha da mão",
-      categoria:"Unhas",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:7,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Fazer unha do pé",
-      categoria:"Unhas",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:15,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Hidratar as mãos",
-      categoria:"Unhas",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Fazer sobrancelha",
-      categoria:"Rosto",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:7,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Fazer o buço",
-      categoria:"Rosto",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:7,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Esfoliação facial",
-      categoria:"Rosto",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:2,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Argila no rosto",
-      categoria:"Rosto",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:2,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Dolomita",
-      categoria:"Rosto",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:2,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Passar balm labial",
-      categoria:"Rosto",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Banho de lua",
-      categoria:"Corpo",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:15,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Esfoliação corporal",
-      categoria:"Corpo",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:2,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Argila no corpo",
-      categoria:"Corpo",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:2,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Passar creme no corpo",
-      categoria:"Corpo",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Passar óleo no corpo",
-      categoria:"Corpo",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Passar perfume",
-      categoria:"Corpo",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Trocar cílios tufinho",
-      categoria:"Cílios",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:7,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Escovar os dentes",
-      categoria:"Higiene",
-      tipo:"vezesDia",
-      diasSemana:[],
-      quantidade:3,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:"Três vezes ao dia."
-    },
-    {
-      id:gerarId(),
-      nome:"Usar fio dental",
-      categoria:"Higiene",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:"Uma vez ao dia."
-    },
-    {
-      id:gerarId(),
-      nome:"Limpar os ouvidos",
-      categoria:"Higiene",
-      tipo:"intervalo",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:2,
-      dataBase:hoje,
-      observacao:"Somente a parte externa, com cuidado."
-    },
-    {
-      id:gerarId(),
-      nome:"Beber minha meta de água",
-      categoria:"Hábitos",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Dormir bem",
-      categoria:"Hábitos",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    },
-    {
-      id:gerarId(),
-      nome:"Comer uma fruta",
-      categoria:"Hábitos",
-      tipo:"diario",
-      diasSemana:[],
-      quantidade:1,
-      intervalo:0,
-      dataBase:hoje,
-      observacao:""
-    }
-  ];
-}
-
-function estruturaInicial(){
-  return {
-    rotinas:criarRotinasPadrao(),
-    registros:{},
-    metas:[],
-    anotacoes:{}
-  };
-}
-
-function carregarDados(){
-  try{
-    const salvo = localStorage.getItem(CHAVE_DADOS);
-
-    if(!salvo){
-      return estruturaInicial();
+    if(routine.frequency==="daily"){
+        return true;
     }
 
-    const dadosSalvos = JSON.parse(salvo);
+    if(routine.frequency==="2days"){
+        return diff % 2 === 0;
+    }
+
+    if(routine.frequency==="weekly"){
+        return date.getDay() === start.getDay();
+    }
+
+    if(routine.frequency==="15days"){
+        return diff % 15 === 0;
+    }
+
+    if(routine.frequency==="30days"){
+        return diff % 30 === 0;
+    }
+
+    if(routine.frequency==="90days"){
+        return diff % 90 === 0;
+    }
+
+    return false;
+}
+
+
+/* =========================
+   TODAS AS ROTINAS
+========================= */
+
+function allRoutines(){
+
+    return [...routines,...customRoutines];
+}
+
+
+function getTasksForDate(dateStr){
+
+    let tasks = allRoutines().filter(
+        r => happensOn(r,dateStr)
+    );
+
+    const date = parseDate(dateStr);
+
+    /* cronograma capilar */
+
+    if(hairSchedule[date.getDay()]){
+
+        tasks.push({
+            id:"hair-"+dateStr,
+            name:"Cronograma capilar — "+hairSchedule[date.getDay()],
+            category:"Cronograma capilar",
+            frequency:"3x por semana"
+        });
+
+    }
+
+    return tasks;
+}
+
+
+/* =========================
+   CHECKBOX
+========================= */
+
+function isDone(date,id){
+
+    return completed[date]?.includes(id);
+}
+
+
+function toggleTask(date,id){
+
+    if(!completed[date]){
+        completed[date]=[];
+    }
+
+    if(completed[date].includes(id)){
+
+        completed[date] =
+            completed[date].filter(x=>x!==id);
+
+    }else{
+
+        completed[date].push(id);
+
+    }
+
+    localStorage.setItem(
+        "salaonamao_completed",
+        JSON.stringify(completed)
+    );
+
+    renderAll();
+}
+
+
+/* =========================
+   TAREFAS
+========================= */
+
+function renderTasks(containerId,dateStr){
+
+    const container =
+        document.getElementById(containerId);
+
+    const tasks = getTasksForDate(dateStr);
+
+    if(!tasks.length){
+
+        container.innerHTML = `
+        <div style="text-align:center;padding:35px;color:#999">
+            Nenhum cuidado programado para este dia 🌷
+        </div>`;
+
+        return;
+    }
+
+    const categories = {};
+
+    tasks.forEach(task=>{
+
+        if(!categories[task.category]){
+            categories[task.category]=[];
+        }
+
+        categories[task.category].push(task);
+
+    });
+
+    container.innerHTML = "";
+
+    Object.keys(categories).forEach(category=>{
+
+        const title = document.createElement("div");
+
+        title.className="day-title";
+
+        title.innerHTML=`
+            <h2>${category}</h2>
+        `;
+
+        container.appendChild(title);
+
+        categories[category].forEach(task=>{
+
+            const done = isDone(dateStr,task.id);
+
+            const card = document.createElement("div");
+
+            card.className =
+                "task-card "+(done?"done":"");
+
+            card.onclick=()=>toggleTask(
+                dateStr,
+                task.id
+            );
+
+            card.innerHTML=`
+
+                <div class="check"></div>
+
+                <div class="task-info">
+
+                    <div class="task-name">
+                        ${task.name}
+                    </div>
+
+                    <div class="task-frequency">
+                        ${frequencyLabel(task.frequency)}
+                    </div>
+
+                </div>
+
+            `;
+
+            container.appendChild(card);
+
+        });
+
+    });
+
+}
+
+
+/* =========================
+   PROGRESSO
+========================= */
+
+function getProgress(dateStr){
+
+    const tasks = getTasksForDate(dateStr);
+
+    if(!tasks.length) return {done:0,total:0,pct:0};
+
+    const done =
+        tasks.filter(t=>isDone(dateStr,t.id)).length;
 
     return {
-      rotinas:Array.isArray(dadosSalvos.rotinas)
-        ? dadosSalvos.rotinas
-        : criarRotinasPadrao(),
-
-      registros:dadosSalvos.registros || {},
-      metas:Array.isArray(dadosSalvos.metas)
-        ? dadosSalvos.metas
-        : [],
-
-      anotacoes:dadosSalvos.anotacoes || {}
+        done,
+        total:tasks.length,
+        pct:Math.round(done/tasks.length*100)
     };
-  }catch(erro){
-    return estruturaInicial();
-  }
+
 }
 
-let dados = carregarDados();
 
-function salvarDados(){
-  localStorage.setItem(CHAVE_DADOS,JSON.stringify(dados));
-}
+function renderToday(){
 
-function rotinaDeveAparecerHoje(rotina,dataISO = hojeISO()){
-  const data = criarDataLocal(dataISO);
+    const date = parseDate(selectedDate);
 
-  if(rotina.tipo === "diario" || rotina.tipo === "vezesDia"){
-    return true;
-  }
+    document.getElementById("todayDate")
+    .textContent =
+        date.toLocaleDateString("pt-BR",{
+            weekday:"long",
+            day:"numeric",
+            month:"long",
+            year:"numeric"
+        });
 
-  if(rotina.tipo === "diasSemana"){
-    return rotina.diasSemana.includes(data.getDay());
-  }
+    const progress =
+        getProgress(selectedDate);
 
-  if(rotina.tipo === "intervalo"){
-    if(!rotina.dataBase){
-      return true;
+    document.getElementById("progressText")
+    .textContent =
+        progress.pct+"%";
+
+    document.getElementById("progressFill")
+    .style.width =
+        progress.pct+"%";
+
+    let msg="Vamos começar? 💛";
+
+    if(progress.pct===100){
+        msg="Tudo concluído! Você arrasou hoje ✨";
+    }
+    else if(progress.pct>=70){
+        msg="Está quase! Continue assim 💛";
+    }
+    else if(progress.pct>=40){
+        msg="Você já começou. Bora continuar? 🌷";
     }
 
-    const diferenca = diasEntre(rotina.dataBase,dataISO);
+    document.getElementById("progressMessage")
+    .textContent=msg;
 
-    if(diferenca < 0){
-      return false;
+    renderTasks(
+        "todayTasks",
+        selectedDate
+    );
+
+}
+
+
+/* =========================
+   CALENDÁRIO
+========================= */
+
+function renderCalendar(){
+
+    const year =
+        calendarDate.getFullYear();
+
+    const month =
+        calendarDate.getMonth();
+
+    document.getElementById("monthTitle")
+    .textContent =
+        calendarDate.toLocaleDateString(
+            "pt-BR",
+            {
+                month:"long",
+                year:"numeric"
+            }
+        );
+
+    const firstDay =
+        new Date(year,month,1).getDay();
+
+    const totalDays =
+        new Date(year,month+1,0).getDate();
+
+    const container =
+        document.getElementById("calendarDays");
+
+    container.innerHTML="";
+
+    for(let i=0;i<firstDay;i++){
+
+        const empty =
+            document.createElement("div");
+
+        empty.className="day empty";
+
+        container.appendChild(empty);
+
     }
 
-    return diferenca % rotina.intervalo === 0;
-  }
+    for(let day=1;day<=totalDays;day++){
 
-  return false;
-}
+        const date =
+            new Date(year,month,day);
 
-function descricaoFrequencia(rotina){
-  if(rotina.tipo === "diario"){
-    return "Todos os dias";
-  }
+        const str =
+            formatDate(date);
 
-  if(rotina.tipo === "vezesDia"){
-    return `${rotina.quantidade} vezes por dia`;
-  }
+        const div =
+            document.createElement("div");
 
-  if(rotina.tipo === "diasSemana"){
-    const dias = rotina.diasSemana
-      .map(numero => nomesDias[numero])
-      .join(", ");
+        div.className="day";
 
-    return dias || "Nenhum dia selecionado";
-  }
+        if(str===selectedDate)
+            div.classList.add("selected");
 
-  if(rotina.tipo === "intervalo"){
-    if(rotina.intervalo === 1){
-      return "Todos os dias";
-    }
+        if(str===formatDate(today))
+            div.classList.add("today");
 
-    return `A cada ${rotina.intervalo} dias`;
-  }
+        const tasks =
+            getTasksForDate(str);
 
-  return "";
-}
+        const progress =
+            getProgress(str);
 
-function proximaDataRotina(rotina){
-  if(rotina.tipo === "diario" || rotina.tipo === "vezesDia"){
-    return "Todos os dias";
-  }
+        if(tasks.length && progress.pct===100)
+            div.classList.add("complete");
 
-  const hoje = hojeISO();
-
-  for(let i = 0; i <= 365; i++){
-    const data = adicionarDias(hoje,i);
-
-    if(rotinaDeveAparecerHoje(rotina,data)){
-      return i === 0
-        ? "É hoje"
-        : formatarData(data);
-    }
-  }
-
-  return "Sem data";
-}
-
-function pegarRegistro(dataISO,rotinaId){
-  const registroDia = dados.registros[dataISO] || {};
-
-  return Number(registroDia[rotinaId] || 0);
-}
-
-function definirRegistro(dataISO,rotinaId,quantidade){
-  if(!dados.registros[dataISO]){
-    dados.registros[dataISO] = {};
-  }
-
-  if(quantidade <= 0){
-    delete dados.registros[dataISO][rotinaId];
-  }else{
-    dados.registros[dataISO][rotinaId] = quantidade;
-  }
-
-  if(Object.keys(dados.registros[dataISO]).length === 0){
-    delete dados.registros[dataISO];
-  }
-
-  salvarDados();
-}
-
-function alternarRotina(rotinaId){
-  const rotina = dados.rotinas.find(item => item.id === rotinaId);
-
-  if(!rotina) return;
-
-  const hoje = hojeISO();
-  const atual = pegarRegistro(hoje,rotinaId);
-  const meta = rotina.tipo === "vezesDia"
-    ? rotina.quantidade
-    : 1;
-
-  definirRegistro(
-    hoje,
-    rotinaId,
-    atual >= meta ? 0 : meta
-  );
-
-  renderizarTudo();
-}
-
-function alterarContador(rotinaId,valor){
-  const rotina = dados.rotinas.find(item => item.id === rotinaId);
-
-  if(!rotina) return;
-
-  const hoje = hojeISO();
-  const atual = pegarRegistro(hoje,rotinaId);
-  const maximo = Math.max(1,rotina.quantidade);
-
-  const novo = Math.max(
-    0,
-    Math.min(maximo,atual + valor)
-  );
-
-  definirRegistro(hoje,rotinaId,novo);
-  renderizarTudo();
-}
-
-function renderizarHoje(){
-  const hoje = hojeISO();
-
-  document.getElementById("dataHoje").textContent =
-    formatarDataCompleta(hoje);
-
-  const rotinasHoje = dados.rotinas.filter(
-    rotina => rotinaDeveAparecerHoje(rotina,hoje)
-  );
-
-  const lista = document.getElementById("listaHoje");
-  lista.innerHTML = "";
-
-  let concluidas = 0;
-
-  rotinasHoje.forEach(rotina => {
-    const atual = pegarRegistro(hoje,rotina.id);
-    const meta = rotina.tipo === "vezesDia"
-      ? rotina.quantidade
-      : 1;
-
-    const concluida = atual >= meta;
-
-    if(concluida){
-      concluidas++;
-    }
-
-    const item = document.createElement("div");
-    item.className =
-      "item-hoje" + (concluida ? " concluido" : "");
-
-    const icone = iconesCategorias[rotina.categoria] || "✨";
-
-    let controle = `
-      <button
-        class="checkbox"
-        onclick="alternarRotina('${rotina.id}')"
-        aria-label="Marcar cuidado"
-      >
-        ${concluida ? "✓" : ""}
-      </button>
-    `;
-
-    if(rotina.tipo === "vezesDia"){
-      controle = `
-        <div class="contador">
-          <button
-            class="mini-btn"
-            onclick="alterarContador('${rotina.id}',-1)"
-          >
-            −
-          </button>
-
-          <span class="contador-numero">
-            ${atual}/${meta}
-          </span>
-
-          <button
-            class="mini-btn"
-            onclick="alterarContador('${rotina.id}',1)"
-          >
-            +
-          </button>
-        </div>
-      `;
-    }
-
-    item.innerHTML = `
-      <div class="conteudo-item">
-        <div class="nome-item">
-          ${icone} ${escaparHTML(rotina.nome)}
-        </div>
-
-        <div class="detalhe-item">
-          ${escaparHTML(descricaoFrequencia(rotina))}
-          ${
-            rotina.observacao
-              ? " • " + escaparHTML(rotina.observacao)
-              : ""
-          }
-        </div>
-      </div>
-
-      ${controle}
-    `;
-
-    lista.appendChild(item);
-  });
-
-  if(rotinasHoje.length === 0){
-    lista.innerHTML = `
-      <div class="vazio">
-        Nenhum cuidado agendado para hoje.
-      </div>
-    `;
-  }
-
-  const porcentagem = rotinasHoje.length
-    ? Math.round((concluidas / rotinasHoje.length) * 100)
-    : 0;
-
-  document.getElementById("porcentagemHoje").textContent =
-    porcentagem + "%";
-
-  document.getElementById("resumoHoje").textContent =
-    `${concluidas} de ${rotinasHoje.length} cuidados concluídos`;
-
-  document.getElementById("circuloProgresso").style.background =
-    `conic-gradient(
-      var(--dourado) ${porcentagem * 3.6}deg,
-      #eee7d9 0deg
-    )`;
-
-  document.getElementById("anotacaoHoje").value =
-    dados.anotacoes[hoje] || "";
-}
-
-function renderizarRotinas(){
-  const box = document.getElementById("listaRotinas");
-  box.innerHTML = "";
-
-  if(dados.rotinas.length === 0){
-    box.innerHTML = `
-      <div class="vazio">
-        Você ainda não adicionou nenhum cuidado.
-      </div>
-    `;
-    return;
-  }
-
-  const categorias = {};
-
-  dados.rotinas.forEach(rotina => {
-    if(!categorias[rotina.categoria]){
-      categorias[rotina.categoria] = [];
-    }
-
-    categorias[rotina.categoria].push(rotina);
-  });
-
-  Object.entries(categorias).forEach(([categoria,rotinas]) => {
-    const bloco = document.createElement("div");
-    bloco.className = "categoria";
-
-    const icone = iconesCategorias[categoria] || "✨";
-
-    bloco.innerHTML = `
-      <div class="categoria-topo">
-        ${icone} ${escaparHTML(categoria)}
-      </div>
-    `;
-
-    rotinas.forEach(rotina => {
-      const item = document.createElement("div");
-      item.className = "rotina";
-
-      item.innerHTML = `
-        <div class="rotina-linha">
-
-          <div class="rotina-info">
-            <div class="rotina-nome">
-              ${escaparHTML(rotina.nome)}
-            </div>
-
-            <div class="rotina-frequencia">
-              ${escaparHTML(descricaoFrequencia(rotina))}
-            </div>
-
-            <div class="proxima-data">
-              Próxima vez: ${escaparHTML(proximaDataRotina(rotina))}
-            </div>
-
+        div.innerHTML=`
+            <div>${day}</div>
             ${
-              rotina.observacao
-                ? `
-                  <div class="rotina-frequencia">
-                    ${escaparHTML(rotina.observacao)}
-                  </div>
-                `
+                tasks.length
+                ? `<div class="day-dot"></div>`
                 : ""
             }
-          </div>
+        `;
 
-          <div class="acoes">
-            <button
-              class="acao editar"
-              onclick="editarRotina('${rotina.id}')"
-            >
-              Editar
-            </button>
+        div.onclick=()=>{
 
-            <button
-              class="acao excluir"
-              onclick="excluirRotina('${rotina.id}')"
-            >
-              Excluir
-            </button>
-          </div>
+            selectedDate=str;
+
+            renderCalendar();
+
+            renderSelectedDay();
+
+        };
+
+        container.appendChild(div);
+
+    }
+
+}
+
+
+function renderSelectedDay(){
+
+    const date =
+        parseDate(selectedDate);
+
+    const container =
+        document.getElementById("selectedDayTasks");
+
+    container.innerHTML=`
+
+        <div class="day-title">
+
+            <h2>
+                ${date.toLocaleDateString(
+                    "pt-BR",
+                    {
+                        weekday:"long",
+                        day:"numeric",
+                        month:"long"
+                    }
+                )}
+            </h2>
 
         </div>
-      `;
 
-      bloco.appendChild(item);
-    });
-
-    box.appendChild(bloco);
-  });
-}
-
-function adicionarMeta(){
-  const nome = document
-    .getElementById("novaMeta")
-    .value
-    .trim();
-
-  const observacao = document
-    .getElementById("observacaoMeta")
-    .value
-    .trim();
-
-  if(!nome){
-    alert("Digite o nome da meta.");
-    return;
-  }
-
-  dados.metas.unshift({
-    id:gerarId(),
-    nome,
-    observacao,
-    concluida:false,
-    criadaEm:hojeISO()
-  });
-
-  document.getElementById("novaMeta").value = "";
-  document.getElementById("observacaoMeta").value = "";
-
-  salvarDados();
-  renderizarMetas();
-}
-
-function alternarMeta(id){
-  const meta = dados.metas.find(item => item.id === id);
-
-  if(!meta) return;
-
-  meta.concluida = !meta.concluida;
-
-  salvarDados();
-  renderizarMetas();
-}
-
-function excluirMeta(id){
-  const confirmar = confirm("Excluir esta meta?");
-
-  if(!confirmar) return;
-
-  dados.metas = dados.metas.filter(item => item.id !== id);
-
-  salvarDados();
-  renderizarMetas();
-}
-
-function renderizarMetas(){
-  const box = document.getElementById("listaMetas");
-  box.innerHTML = "";
-
-  if(dados.metas.length === 0){
-    box.innerHTML = `
-      <div class="vazio">
-        Nenhuma meta criada ainda.
-      </div>
     `;
-    return;
-  }
 
-  dados.metas.forEach(meta => {
-    const item = document.createElement("div");
+    const box =
+        document.createElement("div");
 
-    item.className =
-      "meta" + (meta.concluida ? " meta-concluida" : "");
+    box.id="calendarTaskList";
 
-    item.innerHTML = `
-      <div class="meta-topo">
+    container.appendChild(box);
 
-        <button
-          class="checkbox"
-          style="${
-            meta.concluida
-              ? "background:var(--verde);border-color:var(--verde)"
-              : ""
-          }"
-          onclick="alternarMeta('${meta.id}')"
-        >
-          ${meta.concluida ? "✓" : ""}
-        </button>
+    renderTasks(
+        "calendarTaskList",
+        selectedDate
+    );
 
-        <div class="meta-info">
-          <div class="meta-nome">
-            ${escaparHTML(meta.nome)}
-          </div>
+}
 
-          ${
-            meta.observacao
-              ? `
-                <div class="meta-observacao">
-                  ${escaparHTML(meta.observacao)}
+
+/* =========================
+   MÊS
+========================= */
+
+function changeMonth(amount){
+
+    calendarDate.setMonth(
+        calendarDate.getMonth()+amount
+    );
+
+    renderCalendar();
+
+}
+
+
+/* =========================
+   SEMANA
+========================= */
+
+function renderWeek(){
+
+    const container =
+        document.getElementById("weekContent");
+
+    container.innerHTML="";
+
+    const base =
+        parseDate(selectedDate);
+
+    for(let i=0;i<7;i++){
+
+        const d =
+            new Date(
+                base.getFullYear(),
+                base.getMonth(),
+                base.getDate()+i
+            );
+
+        const str =
+            formatDate(d);
+
+        const p =
+            getProgress(str);
+
+        const card =
+            document.createElement("div");
+
+        card.className="week-card";
+
+        card.innerHTML=`
+
+            <div class="week-date">
+                ${d.toLocaleDateString(
+                    "pt-BR",
+                    {
+                        weekday:"long",
+                        day:"numeric",
+                        month:"long"
+                    }
+                )}
+            </div>
+
+            <div class="week-progress">
+                ${
+                    p.total
+                    ? `${p.done}/${p.total} cuidados concluídos — ${p.pct}%`
+                    : "Nenhum cuidado programado"
+                }
+            </div>
+
+            <div class="history-bar">
+
+                <div
+                    class="history-fill"
+                    style="width:${p.pct}%">
                 </div>
-              `
-              : ""
-          }
 
-          <div class="meta-observacao">
-            Criada em ${formatarData(meta.criadaEm)}
-          </div>
-        </div>
+            </div>
 
-        <button
-          class="acao excluir"
-          onclick="excluirMeta('${meta.id}')"
-        >
-          Excluir
-        </button>
+        `;
 
-      </div>
-    `;
+        container.appendChild(card);
 
-    box.appendChild(item);
-  });
+    }
+
 }
 
-function renderizarHistorico(){
-  const box = document.getElementById("historicoDias");
-  box.innerHTML = "";
 
-  const datas = Object.keys(dados.registros)
-    .sort((a,b) => criarDataLocal(b) - criarDataLocal(a))
-    .slice(0,30);
+/* =========================
+   ROTINA
+========================= */
 
-  if(datas.length === 0){
-    box.innerHTML = `
-      <div class="vazio">
-        O histórico aparecerá depois que você marcar seus cuidados.
-      </div>
-    `;
-    return;
-  }
+function renderRoutine(){
 
-  datas.forEach(dataISO => {
-    const registrosDia = dados.registros[dataISO];
-    const nomesConcluidos = [];
+    const container =
+        document.getElementById("routineContent");
 
-    Object.entries(registrosDia).forEach(([rotinaId,quantidade]) => {
-      const rotina = dados.rotinas.find(
-        item => item.id === rotinaId
-      );
+    const categories={};
 
-      if(!rotina || quantidade <= 0){
-        return;
-      }
+    allRoutines().forEach(r=>{
 
-      const textoQuantidade =
-        rotina.tipo === "vezesDia"
-          ? ` — ${quantidade}/${rotina.quantidade}`
-          : "";
+        if(!categories[r.category]){
+            categories[r.category]=[];
+        }
 
-      nomesConcluidos.push(
-        `${rotina.nome}${textoQuantidade}`
-      );
+        categories[r.category].push(r);
+
     });
 
-    if(nomesConcluidos.length === 0){
-      return;
-    }
+    container.innerHTML="";
 
-    const item = document.createElement("div");
-    item.className = "historico";
+    Object.keys(categories).forEach(category=>{
 
-    item.innerHTML = `
-      <strong>${formatarDataCompleta(dataISO)}</strong>
+        const div =
+            document.createElement("div");
 
-      <p>
-        ${nomesConcluidos
-          .map(nome => "✓ " + escaparHTML(nome))
-          .join("<br>")}
-      </p>
+        div.className="category";
 
-      ${
-        dados.anotacoes[dataISO]
-          ? `
-            <p>
-              <strong>Anotação:</strong>
-              ${escaparHTML(dados.anotacoes[dataISO])}
-            </p>
-          `
-          : ""
-      }
-    `;
+        div.innerHTML=`
 
-    box.appendChild(item);
-  });
+            <div class="category-title">
+                ${getCategoryEmoji(category)}
+                ${category}
+            </div>
+
+        `;
+
+        categories[category].forEach(r=>{
+
+            const item =
+                document.createElement("div");
+
+            item.className="routine-item";
+
+            const custom =
+                customRoutines.some(x=>x.id===r.id);
+
+            item.innerHTML=`
+
+                <div>
+                    <strong>${r.name}</strong>
+                    <br>
+                    <small>
+                        ${frequencyLabel(r.frequency)}
+                    </small>
+                </div>
+
+                ${
+                    custom
+                    ? `<button
+                        class="delete"
+                        onclick="deleteRoutine('${r.id}')">
+                        ×
+                       </button>`
+                    : ""
+                }
+
+            `;
+
+            div.appendChild(item);
+
+        });
+
+        container.appendChild(div);
+
+    });
+
+    renderGoals();
+
 }
 
-function salvarAnotacaoHoje(){
-  const hoje = hojeISO();
-  const texto = document
-    .getElementById("anotacaoHoje")
-    .value
-    .trim();
 
-  if(texto){
-    dados.anotacoes[hoje] = texto;
-  }else{
-    delete dados.anotacoes[hoje];
-  }
+function getCategoryEmoji(category){
 
-  salvarDados();
-  renderizarHistorico();
+    const e={
+        "Rosto":"🧴",
+        "Corpo":"🧖🏽‍♀️",
+        "Cabelo":"💇🏽‍♀️",
+        "Mãos e pés":"💅🏽",
+        "Procedimentos":"✨",
+        "Cuidados especiais":"🌷",
+        "Higiene":"🦷",
+        "Lábios":"💋",
+        "Cronograma capilar":"💆🏽‍♀️"
+    };
 
-  alert("Anotação salva.");
+    return e[category]||"✨";
+
 }
 
-function abrirModalRotina(){
-  document.getElementById("tituloModal").textContent =
-    "Novo cuidado";
 
-  document.getElementById("rotinaEditandoId").value = "";
-  document.getElementById("nomeRotina").value = "";
-  document.getElementById("categoriaRotina").value = "Cabelo";
-  document.getElementById("tipoFrequencia").value = "diario";
-  document.getElementById("quantidadeDia").value = 1;
-  document.getElementById("intervaloDias").value = 7;
-  document.getElementById("dataBaseRotina").value = hojeISO();
-  document.getElementById("observacaoRotina").value = "";
+/* =========================
+   ROTINA PERSONALIZADA
+========================= */
 
-  document.querySelectorAll(".dia-semana").forEach(
-    campo => campo.checked = false
-  );
+function openRoutineModal(){
 
-  ajustarCamposFrequencia();
+    document.getElementById(
+        "routineModal"
+    ).classList.add("show");
 
-  document.getElementById("modalRotina").classList.add("aberto");
 }
 
-function fecharModalRotina(){
-  document.getElementById("modalRotina").classList.remove("aberto");
-}
 
-function ajustarCamposFrequencia(){
-  const tipo = document.getElementById("tipoFrequencia").value;
+function saveRoutine(){
 
-  document.getElementById("campoQuantidadeDia").style.display =
-    tipo === "vezesDia" ? "block" : "none";
+    const name =
+        document.getElementById("routineName")
+        .value.trim();
 
-  document.getElementById("campoDiasSemana").style.display =
-    tipo === "diasSemana" ? "block" : "none";
+    const frequency =
+        document.getElementById("routineFrequency")
+        .value;
 
-  document.getElementById("campoIntervalo").style.display =
-    tipo === "intervalo" ? "block" : "none";
+    if(!name) return;
 
-  document.getElementById("campoDataBase").style.display =
-    tipo === "intervalo" ? "block" : "none";
-}
+    customRoutines.push({
 
-function salvarRotina(){
-  const idEditando =
-    document.getElementById("rotinaEditandoId").value;
+        id:"custom-"+Date.now(),
 
-  const nome =
-    document.getElementById("nomeRotina").value.trim();
+        name,
 
-  const categoria =
-    document.getElementById("categoriaRotina").value;
+        category:"Personalizados",
 
-  const tipo =
-    document.getElementById("tipoFrequencia").value;
+        frequency,
 
-  const quantidade = Math.max(
-    1,
-    Number(document.getElementById("quantidadeDia").value || 1)
-  );
+        start:formatDate(today)
 
-  const intervalo = Math.max(
-    1,
-    Number(document.getElementById("intervaloDias").value || 1)
-  );
+    });
 
-  const dataBase =
-    document.getElementById("dataBaseRotina").value || hojeISO();
-
-  const observacao =
-    document.getElementById("observacaoRotina").value.trim();
-
-  const diasSemana = Array.from(
-    document.querySelectorAll(".dia-semana:checked")
-  ).map(campo => Number(campo.value));
-
-  if(!nome){
-    alert("Digite o nome do cuidado.");
-    return;
-  }
-
-  if(tipo === "diasSemana" && diasSemana.length === 0){
-    alert("Escolha pelo menos um dia da semana.");
-    return;
-  }
-
-  const novaRotina = {
-    id:idEditando || gerarId(),
-    nome,
-    categoria,
-    tipo,
-    diasSemana,
-    quantidade,
-    intervalo,
-    dataBase,
-    observacao
-  };
-
-  if(idEditando){
-    const indice = dados.rotinas.findIndex(
-      rotina => rotina.id === idEditando
+    localStorage.setItem(
+        "salaonamao_custom",
+        JSON.stringify(customRoutines)
     );
 
-    if(indice !== -1){
-      dados.rotinas[indice] = novaRotina;
-    }
-  }else{
-    dados.rotinas.push(novaRotina);
-  }
+    document.getElementById("routineName").value="";
 
-  salvarDados();
-  fecharModalRotina();
-  renderizarTudo();
+    closeModals();
+
+    renderAll();
+
 }
 
-function editarRotina(id){
-  const rotina = dados.rotinas.find(item => item.id === id);
 
-  if(!rotina) return;
+function deleteRoutine(id){
 
-  document.getElementById("tituloModal").textContent =
-    "Editar cuidado";
+    customRoutines =
+        customRoutines.filter(x=>x.id!==id);
 
-  document.getElementById("rotinaEditandoId").value =
-    rotina.id;
-
-  document.getElementById("nomeRotina").value =
-    rotina.nome;
-
-  document.getElementById("categoriaRotina").value =
-    rotina.categoria;
-
-  document.getElementById("tipoFrequencia").value =
-    rotina.tipo;
-
-  document.getElementById("quantidadeDia").value =
-    rotina.quantidade || 1;
-
-  document.getElementById("intervaloDias").value =
-    rotina.intervalo || 7;
-
-  document.getElementById("dataBaseRotina").value =
-    rotina.dataBase || hojeISO();
-
-  document.getElementById("observacaoRotina").value =
-    rotina.observacao || "";
-
-  document.querySelectorAll(".dia-semana").forEach(campo => {
-    campo.checked = rotina.diasSemana.includes(
-      Number(campo.value)
+    localStorage.setItem(
+        "salaonamao_custom",
+        JSON.stringify(customRoutines)
     );
-  });
 
-  ajustarCamposFrequencia();
+    renderAll();
 
-  document.getElementById("modalRotina").classList.add("aberto");
 }
 
-function excluirRotina(id){
-  const rotina = dados.rotinas.find(item => item.id === id);
 
-  if(!rotina) return;
+/* =========================
+   METAS
+========================= */
 
-  const confirmar = confirm(
-    `Excluir o cuidado "${rotina.nome}"?`
-  );
+function openGoalModal(){
 
-  if(!confirmar) return;
+    document.getElementById(
+        "goalModal"
+    ).classList.add("show");
 
-  dados.rotinas = dados.rotinas.filter(
-    item => item.id !== id
-  );
+}
 
-  Object.keys(dados.registros).forEach(dataISO => {
-    delete dados.registros[dataISO][id];
 
-    if(Object.keys(dados.registros[dataISO]).length === 0){
-      delete dados.registros[dataISO];
+function saveGoal(){
+
+    const name =
+        document.getElementById("goalName")
+        .value.trim();
+
+    if(!name) return;
+
+    goals.push({
+
+        id:Date.now(),
+
+        name,
+
+        progress:0
+
+    });
+
+    localStorage.setItem(
+        "salaonamao_goals",
+        JSON.stringify(goals)
+    );
+
+    document.getElementById("goalName").value="";
+
+    closeModals();
+
+    renderGoals();
+
+}
+
+
+function renderGoals(){
+
+    const container =
+        document.getElementById("goals");
+
+    container.innerHTML="";
+
+    if(!goals.length){
+
+        container.innerHTML=`
+            <div style="
+                color:#999;
+                font-size:13px;
+                margin-bottom:10px">
+                Ainda não há metas cadastradas 🌷
+            </div>
+        `;
+
+        return;
+
     }
-  });
 
-  salvarDados();
-  renderizarTudo();
+    goals.forEach(goal=>{
+
+        const card =
+            document.createElement("div");
+
+        card.className="goal-card";
+
+        card.innerHTML=`
+
+            <div class="goal-top">
+
+                <div class="goal-name">
+                    ${goal.name}
+                </div>
+
+                <button
+                    class="delete"
+                    onclick="deleteGoal(${goal.id})">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="goal-progress">
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="${goal.progress}"
+                    style="width:100%"
+                    oninput="updateGoal(${goal.id},this.value)"
+                >
+
+                <div class="goal-bar">
+                    <div
+                        class="goal-fill"
+                        style="width:${goal.progress}%">
+                    </div>
+                </div>
+
+                <small style="color:#999">
+                    ${goal.progress}% concluído
+                </small>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
 }
 
-function trocarPagina(idPagina,botao){
-  document.querySelectorAll(".pagina").forEach(pagina => {
-    pagina.classList.remove("ativa");
-  });
 
-  document.querySelectorAll(".nav-btn").forEach(item => {
-    item.classList.remove("ativo");
-  });
+function updateGoal(id,value){
 
-  document.getElementById(idPagina).classList.add("ativa");
-  botao.classList.add("ativo");
+    const goal =
+        goals.find(x=>x.id===id);
 
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-}
-
-function exportarDados(){
-  const texto = JSON.stringify(dados,null,2);
-
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(texto)
-      .then(() => {
-        alert("Backup copiado. Guarde o texto em um local seguro.");
-      })
-      .catch(() => {
-        prompt("Copie seu backup:",texto);
-      });
-  }else{
-    prompt("Copie seu backup:",texto);
-  }
-}
-
-function apagarTudo(){
-  const confirmar = confirm(
-    "Tem certeza que deseja apagar todas as rotinas, metas e históricos?"
-  );
-
-  if(!confirmar) return;
-
-  const segundaConfirmacao = confirm(
-    "Essa ação não poderá ser desfeita. Deseja continuar?"
-  );
-
-  if(!segundaConfirmacao) return;
-
-  dados = estruturaInicial();
-
-  salvarDados();
-  renderizarTudo();
-
-  alert("Os dados foram apagados e as rotinas iniciais foram restauradas.");
-}
-
-function escaparHTML(texto){
-  return String(texto ?? "")
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#039;");
-}
-
-function renderizarTudo(){
-  renderizarHoje();
-  renderizarRotinas();
-  renderizarMetas();
-  renderizarHistorico();
-}
-
-document
-  .getElementById("modalRotina")
-  .addEventListener("click",evento => {
-    if(evento.target.id === "modalRotina"){
-      fecharModalRotina();
+    if(goal){
+        goal.progress=Number(value);
     }
-  });
 
-renderizarTudo();
+    localStorage.setItem(
+        "salaonamao_goals",
+        JSON.stringify(goals)
+    );
+
+    renderGoals();
+
+}
+
+
+function deleteGoal(id){
+
+    goals =
+        goals.filter(x=>x.id!==id);
+
+    localStorage.setItem(
+        "salaonamao_goals",
+        JSON.stringify(goals)
+    );
+
+    renderGoals();
+
+}
+
+
+/* =========================
+   HISTÓRICO
+========================= */
+
+function renderHistory(){
+
+    const container =
+        document.getElementById("history");
+
+    container.innerHTML="";
+
+    const dates =
+        Object.keys(completed)
+        .filter(date=>completed[date]?.length)
+        .sort()
+        .reverse();
+
+    if(!dates.length){
+
+        container.innerHTML=`
+            <div style="
+                text-align:center;
+                color:#999;
+                padding:40px 10px">
+                Seu histórico aparecerá aqui conforme
+                você for completando seus cuidados. 🌷
+            </div>
+        `;
+
+        return;
+
+    }
+
+    dates.forEach(date=>{
+
+        const p =
+            getProgress(date);
+
+        const d =
+            parseDate(date);
+
+        const card =
+            document.createElement("div");
+
+        card.className="history-card";
+
+        card.innerHTML=`
+
+            <div class="history-date">
+                ${d.toLocaleDateString(
+                    "pt-BR",
+                    {
+                        weekday:"long",
+                        day:"numeric",
+                        month:"long",
+                        year:"numeric"
+                    }
+                )}
+            </div>
+
+            <div class="history-stats">
+
+                <span>
+                    ${p.done} de ${p.total} cuidados
+                </span>
+
+                <strong>
+                    ${p.pct}%
+                </strong>
+
+            </div>
+
+            <div class="history-bar">
+
+                <div
+                    class="history-fill"
+                    style="width:${p.pct}%">
+                </div>
+
+            </div>
+
+        `;
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* =========================
+   NAVEGAÇÃO
+========================= */
+
+function showSection(id,button){
+
+    document
+        .querySelectorAll(".section")
+        .forEach(s=>s.classList.remove("active"));
+
+    document
+        .getElementById(id)
+        .classList.add("active");
+
+    document
+        .querySelectorAll(".nav button")
+        .forEach(b=>b.classList.remove("active"));
+
+    button.classList.add("active");
+
+    if(id==="calendarSection"){
+        renderCalendar();
+        renderSelectedDay();
+    }
+
+    if(id==="historySection"){
+        renderHistory();
+    }
+
+    if(id==="routineSection"){
+        renderRoutine();
+    }
+
+    if(id==="weekSection"){
+        renderWeek();
+    }
+
+}
+
+
+function goToday(){
+
+    selectedDate =
+        formatDate(today);
+
+    calendarDate =
+        new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            1
+        );
+
+    renderAll();
+
+}
+
+
+/* =========================
+   MODAIS
+========================= */
+
+function closeModals(){
+
+    document
+        .querySelectorAll(".modal")
+        .forEach(m=>m.classList.remove("show"));
+
+}
+
+
+/* =========================
+   RENDER GERAL
+========================= */
+
+function renderAll(){
+
+    renderToday();
+    renderCalendar();
+    renderSelectedDay();
+    renderRoutine();
+    renderHistory();
+    renderWeek();
+
+}
+
+
+/* =========================
+   INICIALIZAÇÃO
+========================= */
+
+renderAll();
+
 </script>
 
 </body>
